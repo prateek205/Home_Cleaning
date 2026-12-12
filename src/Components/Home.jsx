@@ -324,10 +324,25 @@ const Home = ({
           animation: trailShine 7.5s ease-in-out infinite;
         }
 
-        /* Reduced glow for CTA buttons */
+        /* CTA buttons */
+        .home-cta-buttons {
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .home-cta-buttons > div {
+          flex: 1 1 0%;
+          min-width: 0;
+        }
+
         .home-cta-buttons button,
         .home-cta-buttons a,
         .home-cta-buttons [role="button"] {
+          width: 100%;
+          min-width: 0;
           box-shadow: 0 3px 10px -7px rgba(154, 52, 18, 0.22) !important;
           filter: none !important;
           transition:
@@ -339,6 +354,28 @@ const Home = ({
         .home-cta-buttons a:hover,
         .home-cta-buttons [role="button"]:hover {
           box-shadow: 0 5px 12px -8px rgba(154, 52, 18, 0.3) !important;
+        }
+
+        @media (min-width: 640px) {
+          .home-cta-buttons {
+            gap: 12px;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .home-cta-buttons {
+            justify-content: flex-start;
+          }
+
+          .home-cta-buttons > div {
+            flex: 0 1 auto;
+          }
+
+          .home-cta-buttons button,
+          .home-cta-buttons a,
+          .home-cta-buttons [role="button"] {
+            width: auto;
+          }
         }
       `}</style>
 
@@ -386,24 +423,34 @@ const Home = ({
               buffing delivered with devotional care.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="home-cta-buttons w-full flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-8 sm:mt-9">
-              <CtaButton
-                variant="saffron"
-                size="sm"
-                onClick={() => handleActionNav("enquiry")}
-                iconRight={<ArrowRight className="cta-arrow w-5 h-5" />}
-              >
-                Calculate Instant Enquiry
-              </CtaButton>
+            {/* CTA Buttons - Side by Side */}
+            <div className="home-cta-buttons w-full flex flex-row items-center justify-center lg:justify-start gap-2 sm:gap-3 mt-8 sm:mt-9">
+              <div className="flex-1 min-w-0">
+                <CtaButton
+                  variant="saffron"
+                  size="sm"
+                  onClick={() => handleActionNav("enquiry")}
+                  iconRight={
+                    <ArrowRight className="cta-arrow w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
+                  }
+                >
+                  <span className="block text-[10px] min-[375px]:text-[11px] sm:text-sm whitespace-nowrap">
+                    Calculate Enquiry
+                  </span>
+                </CtaButton>
+              </div>
 
-              <CtaButton
-                variant="outline"
-                size="sm"
-                onClick={() => handleActionNav("studio")}
-              >
-                Compare Before &amp; After
-              </CtaButton>
+              <div className="flex-1 min-w-0">
+                <CtaButton
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleActionNav("studio")}
+                >
+                  <span className="block text-[10px] min-[375px]:text-[11px] sm:text-sm whitespace-nowrap">
+                    Compare Before &amp; After
+                  </span>
+                </CtaButton>
+              </div>
             </div>
 
             {/* Trust Metrics */}
@@ -448,8 +495,6 @@ const Home = ({
 
           {/* RIGHT COLUMN */}
           <div className="relative w-full max-w-[680px] mx-auto">
-            {/* Floating Badge */}
-
             <div className="w-full bg-white rounded-[1.5rem] sm:rounded-[2rem] p-3 sm:p-5 border border-stone-900/10 shadow-[0_24px_60px_-18px_rgba(24,24,27,0.12)] transition-transform duration-500 hover:scale-[1.008]">
               {/* Image Slider */}
               <div
@@ -559,8 +604,11 @@ const Home = ({
               </div>
 
               {/* Bottom Room Quick Pills */}
-              <div className="pt-3.5 px-1 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5">
+
+              {/* Bottom Room Quick Pills */}
+              <div className="pt-3.5 px-1 flex flex-col items-center gap-3">
+                {/* Room Quick Pills */}
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
                   {zones.map((z, idx) => (
                     <button
                       key={z.id}
@@ -577,10 +625,11 @@ const Home = ({
                   ))}
                 </div>
 
+                {/* Center Compare Button */}
                 <button
                   type="button"
                   onClick={() => handleActionNav("studio")}
-                  className="text-xs font-semibold text-orange-700 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-orange-700 hover:underline cursor-pointer text-center"
                 >
                   Compare Before &amp; After →
                 </button>

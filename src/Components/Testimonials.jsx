@@ -120,21 +120,23 @@ const Testimonials = () => {
             {/* ================= LEFT CONTENT ================= */}
 
             <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-700/10 px-3 py-1.5 text-[11px] font-semibold text-orange-800 sm:mb-5 sm:px-3.5 sm:text-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-700" />
-                Common Questions
-              </span>
+              <div className="flex flex-col items-center text-center">
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-700/10 px-3 py-1.5 text-[11px] font-semibold text-orange-800 sm:mb-5 sm:px-3.5 sm:text-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange-700" />
+                  Common Questions
+                </span>
 
-              <h2 className="text-2xl font-bold leading-[1.15] tracking-[-0.04em] text-zinc-900 sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[46px]">
-                Everything you need to know{" "}
-                <span className="text-orange-700">before booking.</span>
-              </h2>
+                <h2 className="text-2xl font-bold leading-[1.15] tracking-[-0.04em] text-zinc-900 sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[46px]">
+                  Everything you need to know{" "}
+                  <span className="text-orange-700">before booking.</span>
+                </h2>
 
-              <p className="mt-4 max-w-md text-xs leading-6 text-stone-600 sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
-                Have questions before booking your cleaning service? Find
-                everything you need to know about our cleaning process,
-                equipment, safety standards and service quality.
-              </p>
+                <p className="mt-4 mx-auto max-w-md text-xs leading-6 text-stone-600 sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
+                  Have questions before booking your cleaning service? Find
+                  everything you need to know about our cleaning process,
+                  equipment, safety standards and service quality.
+                </p>
+              </div>
 
               {/* Bottom Info Card */}
               <div className="mt-6 rounded-2xl border border-stone-900/10 bg-[#F3EDE2] p-4 sm:mt-8 sm:rounded-3xl sm:p-5 md:p-6">
