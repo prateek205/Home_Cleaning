@@ -11,11 +11,11 @@ import CTAButtons, {
 // ===============================
 
 const HOME_SIZES = [
-  { size: "1 RK", price: 2199, team: "2 Experts", time: "2.5–3 Hrs" },
-  { size: "1 BHK", price: 2999, team: "2 Experts", time: "3–4 Hrs" },
-  { size: "2 BHK", price: 3999, team: "3 Experts", time: "4–5 Hrs" },
-  { size: "3 BHK", price: 4999, team: "4 Experts", time: "5–6 Hrs" },
-  { size: "4 BHK / Villa", price: 6999, team: "5 Experts", time: "6–8 Hrs" },
+  { size: "1 RK", team: "2 Experts", time: "2.5–3 Hrs" },
+  { size: "1 BHK", team: "2 Experts", time: "3–4 Hrs" },
+  { size: "2 BHK", team: "3 Experts", time: "4–5 Hrs" },
+  { size: "3 BHK", team: "4 Experts", time: "5–6 Hrs" },
+  { size: "4 BHK / Villa", team: "5 Experts", time: "6–8 Hrs" },
 ];
 
 // ===============================
@@ -23,10 +23,10 @@ const HOME_SIZES = [
 // ===============================
 
 const ADDON_OPTIONS = [
-  { id: "balcony-wash", label: "Balcony Pressure Wash", price: 499 },
-  { id: "sofa-spa", label: "Sofa Shampooing (5-Seater)", price: 799 },
-  { id: "chimney-degrease", label: "Kitchen Chimney Degreasing", price: 499 },
-  { id: "bath-descale", label: "Bathroom Acid-Free Descaling", price: 399 },
+  { id: "balcony-wash", label: "Balcony Pressure Wash" },
+  { id: "sofa-spa", label: "Sofa Shampooing (5-Seater)" },
+  { id: "chimney-degrease", label: "Kitchen Chimney Degreasing" },
+  { id: "bath-descale", label: "Bathroom Acid-Free Descaling" },
 ];
 
 // ===============================
@@ -281,16 +281,6 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                         <div className="break-words text-xs font-bold text-zinc-900 sm:text-sm">
                           {item.size}
                         </div>
-
-                        <div
-                          className={`mt-1 text-[10px] sm:text-[11px] ${
-                            isSelected
-                              ? "font-bold text-orange-800"
-                              : "font-medium text-stone-600"
-                          }`}
-                        >
-                          ₹{formatINR(item.price)}
-                        </div>
                       </button>
                     );
                   })}
@@ -326,10 +316,6 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                           />
 
                           <span>{addon.label}</span>
-                        </span>
-
-                        <span className="shrink-0 text-xs font-bold text-orange-800 sm:text-sm">
-                          +₹{addon.price}
                         </span>
                       </label>
                     );
@@ -425,7 +411,7 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                   </span>
                 </div>
 
-                {/* ================= PRICE ================= */}
+                {/* ================= PRICE =================
 
                 <div className="mb-6">
                   <span className="text-xs font-semibold text-stone-600 sm:text-sm">
@@ -440,7 +426,7 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                     Includes machinery, eco-safe solutions &amp; verified
                     specialists
                   </p>
-                </div>
+                </div> */}
 
                 {/* ================= TEAM & DURATION ================= */}
 
@@ -525,9 +511,6 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                   variant="saffron"
                   size="md"
                   fullWidth
-                  iconLeft={
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-                  }
                   iconRight={<ArrowRight className="cta-arrow h-4 w-4" />}
                   className="py-4"
                 >

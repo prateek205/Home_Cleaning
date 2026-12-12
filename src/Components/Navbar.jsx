@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { ArrowRight, Images, Menu } from "lucide-react";
 import CtaButton from "../Utils/CTAButtons";
 
@@ -12,6 +12,9 @@ const Navbar = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState(null);
 
+  // Locally manage active link
+  const [selectedPage, setSelectedPage] = useState(activePage);
+
   const [pillRect, setPillRect] = useState({
     left: 0,
     width: 0,
@@ -21,6 +24,11 @@ const Navbar = ({
   const navTrackRef = useRef(null);
   const linkRefs = useRef({});
   const fileInputRef = useRef(null);
+
+  // Sync with parent if activePage changes externally
+  useEffect(() => {
+    setSelectedPage(activePage);
+  }, [activePage]);
 
   const navPages = [
     { id: "home", label: "Home" },
@@ -71,9 +79,14 @@ const Navbar = ({
   // ===============================
 
   const handlePageSelect = (pageId) => {
-    setMobileOpen(false);
+    // Immediately update active link
+    setSelectedPage(pageId);
 
+    // Update parent component
     onChangePage(pageId);
+
+    setMobileOpen(false);
+    setHoveredNav(null);
 
     const sectionIds = {
       home: "home",
@@ -82,6 +95,7 @@ const Navbar = ({
       packages: "packages",
       reviews: "reviews",
       quote: "quote-studio",
+      enquiry: "enquiry",
     };
 
     const targetId = sectionIds[pageId] || pageId;
@@ -118,9 +132,7 @@ const Navbar = ({
         className="w-full border-b border-stone-900/10 px-4 sm:px-8 lg:px-14 py-3"
       >
         <div className="w-full grid grid-cols-2 lg:grid-cols-3 items-center gap-4">
-          {/* ===============================
-              LEFT: LOGO
-             =============================== */}
+          {/* LEFT: LOGO */}
 
           <div className="flex items-center justify-start">
             <button
@@ -146,9 +158,7 @@ const Navbar = ({
             />
           </div>
 
-          {/* ===============================
-              CENTER: DESKTOP NAVIGATION
-             =============================== */}
+          {/* CENTER: DESKTOP NAVIGATION */}
 
           <div
             ref={navTrackRef}
@@ -177,7 +187,7 @@ const Navbar = ({
             />
 
             {navPages.map((page) => {
-              const isActive = activePage === page.id;
+              const isActive = selectedPage === page.id;
 
               return (
                 <button
@@ -188,12 +198,11 @@ const Navbar = ({
                   }}
                   onMouseEnter={() => handleLinkHover(page.id)}
                   onClick={() => handlePageSelect(page.id)}
-                  className={`relative z-10 px-4 py-1.5 rounded-full font-semibold transition-colors cursor-pointer ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative z-10 px-4 py-1.5 rounded-full font-semibold cursor-pointer transition-all duration-300 ${
                     isActive
                       ? "bg-zinc-900 text-white shadow-sm"
-                      : hoveredNav === page.id
-                        ? "text-orange-700"
-                        : "hover:text-orange-700"
+                      : "bg-transparent text-zinc-700 hover:bg-zinc-900 hover:text-white"
                   }`}
                 >
                   {page.label}
@@ -202,9 +211,7 @@ const Navbar = ({
             })}
           </div>
 
-          {/* ===============================
-              RIGHT: DESKTOP BOOK NOW + MOBILE MENU
-             =============================== */}
+          {/* RIGHT: BOOK NOW + MOBILE MENU */}
 
           <div className="flex items-center justify-end gap-2.5 sm:gap-3">
             {/* Desktop Book Now */}
@@ -234,29 +241,32 @@ const Navbar = ({
           </div>
         </div>
 
-        {/* ===============================
-            MOBILE / TABLET NAVIGATION
-           =============================== */}
+        {/* MOBILE / TABLET NAVIGATION */}
 
         {mobileOpen && (
           <div className="lg:hidden mt-4 pt-4 border-t border-stone-900/10 pb-3">
             {/* Navigation Links */}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {navPages.map((page) => (
-                <button
-                  key={page.id}
-                  type="button"
-                  onClick={() => handlePageSelect(page.id)}
-                  className={`w-full px-4 py-3 rounded-xl text-sm font-semibold text-left cursor-pointer transition-all duration-300 ${
-                    activePage === page.id
-                      ? "bg-zinc-900 text-white shadow-sm"
-                      : "bg-white/70 hover:bg-[#F3EDE2] text-zinc-900"
-                  }`}
-                >
-                  {page.label}
-                </button>
-              ))}
+              {navPages.map((page) => {
+                const isActive = selectedPage === page.id;
+
+                return (
+                  <button
+                    key={page.id}
+                    type="button"
+                    onClick={() => handlePageSelect(page.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`w-full px-4 py-3 rounded-xl text-sm font-semibold text-left cursor-pointer transition-all duration-300 ${
+                      isActive
+                        ? "bg-zinc-900 text-white shadow-sm"
+                        : "bg-white/70 text-zinc-900 hover:bg-zinc-900 hover:text-white"
+                    }`}
+                  >
+                    {page.label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Mobile Book Now Button */}
@@ -266,7 +276,7 @@ const Navbar = ({
                 variant="dark"
                 size="md"
                 fullWidth
-                onClick={() => handlePageSelect("quote")}
+                onClick={() => handlePageSelect("enquiry")}
                 iconRight={<ArrowRight className="cta-arrow w-4 h-4" />}
               >
                 Book Now

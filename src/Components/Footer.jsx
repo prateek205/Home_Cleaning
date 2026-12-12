@@ -245,13 +245,13 @@ const Footer = ({
 
         {/* Bottom Copyright & Back-to-Top Bar */}
         <div className="w-full border-t border-stone-900/10 bg-[#F3EDE2]">
-          <div className="w-full px-4 sm:px-8 lg:px-14 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-600">
-            <div className="font-bold text-sm">
+          <div className="mx-auto w-full px-4 sm:px-8 lg:px-14 py-5 flex flex-col items-center justify-center sm:flex-row sm:justify-between gap-3 sm:gap-4 text-center sm:text-left text-[11px] text-stone-600">
+            <div className="font-bold text-sm text-center">
               &copy; {new Date().getFullYear()} Shree Swami Samarth Home
-              Cleaning . All Rights Reserved.
+              Cleaning. All Rights Reserved.
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-zinc-900 font-semibold text-sm transition-colors cursor-pointer">
+            <div className="inline-flex items-center justify-center gap-1.5 text-zinc-900 font-semibold text-sm transition-colors cursor-pointer">
               <span>Developed by TechSurya</span>
               <a
                 href="https://www.techsuryaitsolution.com/"
@@ -264,12 +264,7 @@ const Footer = ({
                   src="/techSuryaLogo-bg.png"
                   alt="Tech Surya IT Solution"
                   loading="lazy"
-                  className="
-                  h-auto w-[75px] object-contain
-                  transition-transform duration-300
-                  hover:scale-105
-                  sm:w-[90px] md:w-[100px]
-                "
+                  className="h-auto w-[75px] object-contain transition-transform duration-300 hover:scale-105 sm:w-[90px] md:w-[100px]"
                 />
               </a>
             </div>
