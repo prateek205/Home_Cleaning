@@ -134,17 +134,17 @@ const Footer = ({
                   onClick={() => handlePageNav("home")}
                   className="hover:text-orange-700 transition-colors cursor-pointer"
                 >
-                  Home Overview
+                  Home
                 </button>
               </li>
 
               <li>
                 <button
                   type="button"
-                  onClick={() => handlePageNav("transformations", "studio")}
+                  onClick={() => handlePageNav("studio", "studio")}
                   className="hover:text-orange-700 transition-colors cursor-pointer"
                 >
-                  Before &amp; After Studio
+                  Transformation
                 </button>
               </li>
 
@@ -154,17 +154,36 @@ const Footer = ({
                   onClick={() => handlePageNav("services", "services")}
                   className="hover:text-orange-700 transition-colors cursor-pointer"
                 >
-                  Services &amp; Packages
+                  Services
                 </button>
               </li>
 
               <li>
                 <button
                   type="button"
-                  onClick={() => handlePageNav("quote", "quote-studio")}
+                  onClick={() => handlePageNav("packages", "packages")}
                   className="hover:text-orange-700 transition-colors cursor-pointer"
                 >
-                  Instant Quote &amp; FAQ
+                  Packages
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handlePageNav("enquiry", "enquiry")}
+                  className="hover:text-orange-700 transition-colors cursor-pointer"
+                >
+                  Instant Enquiry
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handlePageNav("reviews", "reviews")}
+                  className="hover:text-orange-700 transition-colors cursor-pointer"
+                >
+                  FAQ
                 </button>
               </li>
             </ul>
@@ -252,7 +271,7 @@ const Footer = ({
             </div>
 
             <div className="inline-flex items-center justify-center gap-1.5 text-zinc-900 font-semibold text-sm transition-colors cursor-pointer">
-              <span>Developed by TechSurya</span>
+              <span>Developed by</span>
               <a
                 href="https://www.techsuryaitsolution.com/"
                 target="_blank"
