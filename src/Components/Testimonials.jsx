@@ -1,9 +1,21 @@
-import { ArrowRight, Plus, ShieldCheck, Star } from "lucide-react";
-import React, { useState } from "react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
 import { openWhatsAppMessage } from "../Utils/CTAButtons";
 
 const Testimonials = () => {
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const marqueeRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollLeftStartRef = useRef(0);
 
   // Homeowner Reviews Across Maharashtra
   const REVIEWS_DATA = [
@@ -45,173 +57,287 @@ const Testimonials = () => {
     },
     {
       q: "Can I share my room photos on WhatsApp for a custom quotation?",
-      a: 'Yes! Simply click "Confirm Quote on WhatsApp" below and attach photos of your rooms or sofa—our coordinator will confirm exact pricing and same-day slot availability within minutes.',
+      a: 'Yes! Simply click "Chat with our team" or "Confirm Enquiry on WhatsApp" and attach photos of your rooms or sofa—our coordinator will confirm exact pricing and same-day slot availability within minutes.',
     },
   ];
 
-  return (
-    <div className="overflow-hidden font-mona [&_*]:font-mona">
-      {/* =========================================================
-          SECTION 1: HOMEOWNER REVIEWS MARQUEE
-      ========================================================== */}
+  // Continuous Smooth Auto-Scroll (Works reliably across all screen sizes <1024px & >1024px)
+  useEffect(() => {
+    const container = marqueeRef.current;
+    if (!container) return;
 
+    let rafId;
+    let lastTime = performance.now();
+    const speedPxPerSec = 42; // Smooth Apple-like glide speed
+
+    const step = (now) => {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      if (!isPausedRef.current && !isDraggingRef.current && container) {
+        container.scrollLeft += speedPxPerSec * dt;
+
+        // Seamless infinite loop reset at halfway point
+        const halfWidth = container.scrollWidth / 2;
+        if (halfWidth > 0 && container.scrollLeft >= halfWidth) {
+          container.scrollLeft -= halfWidth;
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  // Mouse & Touch Drag Handlers for Manual Swiping on Mobile/Tablet/Desktop
+  const handlePointerDown = (e) => {
+    const container = marqueeRef.current;
+    if (!container) return;
+
+    isDraggingRef.current = true;
+    isPausedRef.current = true;
+    startXRef.current = e.pageX ?? e.touches?.[0]?.pageX ?? 0;
+    scrollLeftStartRef.current = container.scrollLeft;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDraggingRef.current || !marqueeRef.current) return;
+    const x = e.pageX ?? e.touches?.[0]?.pageX ?? 0;
+    const walk = (x - startXRef.current) * 1.2;
+    marqueeRef.current.scrollLeft = scrollLeftStartRef.current - walk;
+  };
+
+  const handlePointerUp = () => {
+    isDraggingRef.current = false;
+    setTimeout(() => {
+      isPausedRef.current = false;
+    }, 1200);
+  };
+
+  // Manual Prev/Next Button Scroll
+  const scrollReviewsBy = (direction) => {
+    const container = marqueeRef.current;
+    if (!container) return;
+
+    isPausedRef.current = true;
+    const cardStep = window.innerWidth < 640 ? 296 : 360;
+
+    container.scrollBy({
+      left: direction * cardStep,
+      behavior: "smooth",
+    });
+
+    setTimeout(() => {
+      isPausedRef.current = false;
+    }, 1800);
+  };
+
+  return (
+    <div
+      style={{ fontFamily: "'Mona Sans', sans-serif" }}
+      className="overflow-hidden font-mona text-zinc-900 [&_*]:font-mona"
+    >
+      {/* =========================================================
+          SECTION 1: HOMEOWNER REVIEWS MARQUEE (Responsive <1024px + Touch Swipe)
+      ========================================================== */}
       <section
         id="reviews"
         className="overflow-hidden border-t border-stone-900/10 bg-[#F3EDE2] py-10 sm:py-14 md:py-16 lg:py-20"
       >
-        {/* Main Container */}
-        <div className="mx-auto mb-8 w-full max-w-[1440px] px-4 text-center sm:mb-10 sm:px-6 md:px-8 lg:mb-12 lg:px-10 xl:px-12 2xl:px-16">
-          <span className="text-[11px] font-bold text-orange-700 sm:text-xs">
+        {/* Main Header */}
+        <div className="mx-auto mb-8 w-full max-w-[1656px] px-4 text-center sm:mb-10 sm:px-6 md:px-8 lg:mb-12 lg:px-10 xl:px-12 2xl:px-14">
+          <span className="mb-3 inline-block rounded-full bg-orange-500/10 px-3.5 py-1 text-xs font-semibold text-[#EA580C]">
             Trusted Across Maharashtra
           </span>
 
-          <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-zinc-900 sm:text-3xl md:text-4xl">
-            Loved by homeowners.
+          <h2 className="text-[1.8rem] font-bold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-5xl">
+            Loved by <span className="text-[#EA580C]">homeowners.</span>
           </h2>
         </div>
 
-        {/* Reviews Marquee */}
-        <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee-slow flex w-max gap-4 px-4 sm:gap-5 sm:px-6">
-            {[...REVIEWS_DATA, ...REVIEWS_DATA].map((rev, idx) => (
+        {/* Continuous Auto-Scrolling + Touch-Swipeable Carousel */}
+        <div
+          ref={marqueeRef}
+          onMouseEnter={() => {
+            isPausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isDraggingRef.current = false;
+            isPausedRef.current = false;
+          }}
+          onMouseDown={handlePointerDown}
+          onMouseMove={handlePointerMove}
+          onMouseUp={handlePointerUp}
+          onTouchStart={handlePointerDown}
+          onTouchMove={handlePointerMove}
+          onTouchEnd={handlePointerUp}
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          className="flex w-full cursor-grab select-none gap-4 overflow-x-auto px-4 active:cursor-grabbing sm:gap-5 sm:px-6 [&::-webkit-scrollbar]:hidden"
+        >
+          {[...REVIEWS_DATA, ...REVIEWS_DATA, ...REVIEWS_DATA].map(
+            (rev, idx) => (
               <div
                 key={`${rev.name}-${idx}`}
-                className="flex w-[270px] shrink-0 flex-col rounded-2xl border border-stone-900/10 bg-white p-5 shadow-sm sm:w-[320px] sm:rounded-3xl sm:p-6 md:w-[360px] lg:w-[380px]"
+                className="flex w-[280px] shrink-0 flex-col justify-between rounded-2xl border border-stone-900/10 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(24,24,27,0.07)] sm:w-[330px] sm:rounded-3xl md:w-[370px]"
               >
-                {/* Stars */}
-                <div className="mb-3 flex gap-1 text-amber-500">
-                  {[...Array(5)].map((_, sIdx) => (
-                    <Star
-                      key={sIdx}
-                      className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
-                    />
-                  ))}
+                <div>
+                  {/* Stars */}
+                  <div className="mb-3.5 flex gap-1 text-amber-500">
+                    {[...Array(5)].map((_, sIdx) => (
+                      <Star
+                        key={sIdx}
+                        className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
+                      />
+                    ))}
+                  </div>
+
+                  {/* Review Text */}
+                  <p className="mb-5 text-[14px] leading-relaxed text-zinc-700">
+                    “{rev.text}”
+                  </p>
                 </div>
 
-                {/* Review */}
-                <p className="mb-5 flex-1 text-xs leading-relaxed text-zinc-800 sm:text-sm">
-                  “{rev.text}”
-                </p>
-
                 {/* Reviewer Details */}
-                <div className="text-xs font-bold text-zinc-900 sm:text-sm">
+                <div className="border-t border-stone-900/5 pt-3 text-[14px] font-semibold text-zinc-900">
                   {rev.name}{" "}
-                  <span className="font-medium text-stone-500">
+                  <span className="font-normal text-stone-500">
                     • {rev.city}
                   </span>
                 </div>
               </div>
-            ))}
-          </div>
+            ),
+          )}
+        </div>
+
+        {/* Apple-Style Compact Controls (Especially helpful below 1024px) */}
+        <div className="mx-auto mt-6 flex w-full max-w-[1656px] items-center justify-center gap-3 px-4 sm:mt-7">
+          <button
+            type="button"
+            onClick={() => scrollReviewsBy(-1)}
+            aria-label="Previous reviews"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-stone-900/12 bg-white text-zinc-800 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all duration-200 hover:border-[#EA580C]/30 hover:text-[#EA580C] active:scale-95"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <span className="text-xs font-medium text-stone-500">
+            Swipe or use arrows to browse reviews
+          </span>
+
+          <button
+            type="button"
+            onClick={() => scrollReviewsBy(1)}
+            aria-label="Next reviews"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-stone-900/12 bg-white text-zinc-800 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all duration-200 hover:border-[#EA580C]/30 hover:text-[#EA580C] active:scale-95"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </section>
 
       {/* =========================================================
           SECTION 2: SMOOTH ACCORDION FAQ
       ========================================================== */}
-
       <section
         id="faqs"
         className="relative border-t border-stone-900/10 bg-[#FAF7F2] py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 2xl:py-28"
       >
         {/* Main Container */}
-
         <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
           <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* ================= LEFT CONTENT ================= */}
-
             <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
-              <div className="flex flex-col items-center text-center min-[1025px]:items-start min-[1025px]:text-left">
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-700/10 px-3 py-1.5 text-[11px] font-semibold text-orange-800 sm:mb-5 sm:px-3.5 sm:text-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-orange-700" />
+              <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3.5 py-1 text-xs font-semibold text-[#EA580C]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EA580C]" />
                   Common Questions
                 </span>
 
-                <h2 className="text-2xl font-bold leading-[1.15] tracking-[-0.04em] text-zinc-900 sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[46px]">
+                <h2 className="text-[1.8rem] font-bold leading-[1.15] tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-[42px]">
                   Everything you need to know{" "}
-                  <span className="text-orange-700">before booking.</span>
+                  <span className="text-[#EA580C]">before booking.</span>
                 </h2>
 
-                <p className="mx-auto mt-4 max-w-md text-xs leading-6 text-stone-600 sm:mt-5 sm:text-sm sm:leading-7 md:text-base min-[1025px]:mx-0">
+                <p className="mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-stone-600 sm:text-[15px] lg:mx-0">
                   Have questions before booking your cleaning service? Find
                   everything you need to know about our cleaning process,
                   equipment, safety standards and service quality.
                 </p>
               </div>
 
-              {/* Bottom Info Card */}
-
-              <div className="mt-6 rounded-2xl border border-stone-900/10 bg-[#F3EDE2] p-4 sm:mt-8 sm:rounded-3xl sm:p-5 md:p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-700 sm:h-11 sm:w-11">
+              {/* Bottom Info Card (Clean White Apple-style Card) */}
+              <div className="mt-6 rounded-2xl border border-stone-900/10 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(24,24,27,0.07)] sm:mt-8 sm:rounded-3xl sm:p-6">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-orange-500/15 bg-orange-500/10 text-[#EA580C]">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
 
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-zinc-900 sm:text-base">
+                    <h4 className="text-[15px] font-bold text-zinc-900">
                       Still have questions?
                     </h4>
 
-                    <p className="mt-0.5 text-xs text-stone-600 sm:text-sm">
-                      We're happy to help you.
+                    <p className="mt-0.5 text-[14px] text-stone-600">
+                      We’re happy to help you.
                     </p>
                   </div>
                 </div>
 
+                {/* Common 14px Apple-style Micro Action */}
                 <button
                   type="button"
                   onClick={() => openWhatsAppMessage()}
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-orange-700 transition-colors hover:text-orange-800 sm:text-sm"
+                  style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                  className="group mt-4 inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-semibold text-[#EA580C] transition-colors hover:text-[#D94E07]"
                 >
-                  Chat with our team
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Chat with our team</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </div>
             </div>
 
             {/* ================= RIGHT FAQ ACCORDION ================= */}
-
             <div className="min-w-0 lg:col-span-7">
-              <div className="space-y-3 sm:space-y-4">
+              <div className="space-y-3 sm:space-y-3.5">
                 {FAQ_DATA.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
 
                   return (
                     <div
                       key={idx}
-                      className={`group overflow-hidden rounded-xl border transition-all duration-300 sm:rounded-2xl ${
+                      className={`group overflow-hidden rounded-2xl border transition-all duration-300 ${
                         isOpen
-                          ? "border-orange-700/30 bg-white shadow-[0_12px_35px_rgba(0,0,0,0.05)]"
-                          : "border-stone-900/10 bg-white/80 hover:border-orange-700/25 hover:bg-white"
+                          ? "border-[#EA580C]/30 bg-white shadow-[0_12px_36px_-16px_rgba(234,88,12,0.12)]"
+                          : "border-stone-900/10 bg-white/90 hover:border-stone-900/20 hover:bg-white"
                       }`}
                     >
                       {/* QUESTION */}
-
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={`faq-answer-${idx}`}
                         onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-5 sm:py-5 md:gap-5 md:px-7 md:py-6"
+                        style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
                       >
-                        <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-                          {/* Question Number */}
-
+                        <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+                          {/* Question Number Badge (Apple Soft Tint) */}
                           <span
-                            className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors duration-300 sm:flex ${
+                            className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-colors duration-300 sm:flex ${
                               isOpen
-                                ? "bg-orange-700 text-white"
-                                : "bg-[#F3EDE2] text-stone-600"
+                                ? "bg-[#EA580C] text-white"
+                                : "bg-[#FAF7F2] border border-stone-900/10 text-stone-600"
                             }`}
                           >
                             {String(idx + 1).padStart(2, "0")}
                           </span>
 
                           {/* Question Text */}
-
                           <span
-                            className={`text-xs font-bold leading-relaxed transition-colors duration-300 sm:text-sm md:text-base ${
-                              isOpen ? "text-orange-800" : "text-zinc-900"
+                            className={`text-[14px] font-semibold leading-snug transition-colors duration-300 sm:text-[15px] ${
+                              isOpen ? "text-[#EA580C]" : "text-zinc-900"
                             }`}
                           >
                             {item.q}
@@ -219,12 +345,11 @@ const Testimonials = () => {
                         </div>
 
                         {/* Toggle Icon */}
-
                         <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 sm:h-9 sm:w-9 ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                             isOpen
-                              ? "rotate-45 bg-orange-700 text-white"
-                              : "bg-[#F3EDE2] text-zinc-900 group-hover:bg-orange-700/10"
+                              ? "rotate-45 bg-[#EA580C] text-white"
+                              : "bg-[#FAF7F2] border border-stone-900/10 text-zinc-800 group-hover:bg-orange-500/10 group-hover:text-[#EA580C]"
                           }`}
                         >
                           <Plus className="h-4 w-4" />
@@ -232,7 +357,6 @@ const Testimonials = () => {
                       </button>
 
                       {/* ANSWER */}
-
                       <div
                         id={`faq-answer-${idx}`}
                         className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
@@ -240,9 +364,9 @@ const Testimonials = () => {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-4 pb-5 sm:px-5 sm:pb-6 md:pb-6 md:pl-[76px] md:pr-7">
-                            <div className="border-t border-stone-900/10 pt-3 sm:pt-4">
-                              <p className="text-xs leading-6 text-stone-600 sm:text-sm sm:leading-7">
+                          <div className="px-4 pb-5 sm:px-6 sm:pb-6 sm:pl-[72px]">
+                            <div className="border-t border-stone-900/8 pt-3.5">
+                              <p className="text-[14px] leading-relaxed text-stone-600">
                                 {item.a}
                               </p>
                             </div>

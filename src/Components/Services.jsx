@@ -1,129 +1,94 @@
-import React, { useState, useRef } from "react";
-import { Leaf, Cog, ShieldCheck, Zap } from "lucide-react";
-import CTAButtons, { openWhatsAppMessage } from "../Utils/CTAButtons";
+import React from "react";
+import { Leaf, Cog, ShieldCheck, Zap, ArrowRight } from "lucide-react";
 
-const SpotlightTiltCard = ({ children, className = "" }) => {
-  const cardRef = useRef(null);
-
-  const [tiltStyle, setTiltStyle] = useState({
-    transform:
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)",
-  });
-
-  const [spotlight, setSpotlight] = useState({
-    x: 50,
-    y: 50,
-    opacity: 0,
-  });
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current || window.innerWidth < 768) return;
-
-    const rect = cardRef.current.getBoundingClientRect();
-
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-
-    const rotateY = (px - 0.5) * 6;
-    const rotateX = (0.5 - py) * 6;
-
-    setTiltStyle({
-      transform: `perspective(1000px) rotateX(${rotateX.toFixed(
-        2,
-      )}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`,
-    });
-
-    setSpotlight({
-      x: Math.round(px * 100),
-      y: Math.round(py * 100),
-      opacity: 1,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTiltStyle({
-      transform:
-        "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)",
-    });
-
-    setSpotlight((prev) => ({
-      ...prev,
-      opacity: 0,
-    }));
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        ...tiltStyle,
-        transition:
-          "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
-      }}
-      className={`relative h-full min-w-0 overflow-hidden ${className}`}
-    >
-      {/* Spotlight Effect */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-0"
-        style={{
-          opacity: spotlight.opacity,
-          background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, rgba(217, 119, 6, 0.12), transparent 70%)`,
-        }}
-      />
-
-      {/* Card Content */}
-      <div className="relative z-10 h-full flex flex-col justify-between">
-        {children}
-      </div>
-    </div>
-  );
-};
-
-const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
-  const handlePackageChoose = (sizeLabel) => {
-    onSelectPackage(sizeLabel);
-
-    const quoteEl = document.getElementById("quote-studio");
-
-    if (quoteEl) {
-      quoteEl.scrollIntoView({
-        behavior: "smooth",
-      });
+const Services = ({ onNavigate = () => {} }) => {
+  const scrollToSection = (sectionId) => {
+    const targetEl = document.getElementById(sectionId);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      onNavigate("quote");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+      onNavigate(sectionId);
     }
   };
 
-  return (
-    <div className="w-full bg-[#FAF7F2] text-zinc-900 overflow-hidden font-mona [&_*]:font-mona">
-      {/* =========================================================
-          SECTION 1: CRAFTED STANDARDS
-      ========================================================= */}
+  const standards = [
+    {
+      id: "eco-safe",
+      colSpan: "md:col-span-7",
+      icon: Leaf,
+      iconBg: "bg-emerald-500/10 text-emerald-700 border-emerald-500/15",
+      badge: "100% Child & Pet Safe",
+      badgeColor: "text-emerald-700",
+      title: "Eco-Safe Hospital-Grade Solutions",
+      titleSize: "text-xl sm:text-2xl lg:text-[1.65rem]",
+      desc: "Zero harsh hydrochloric acid fumes. Our pH-balanced, biodegradable solutions eliminate 99.9% germs while protecting Italian marble, granite, and chrome finishes.",
+      actionText: "View Safe Cleaning Process",
+      targetId: "studio",
+    },
+    {
+      id: "rotary-steam",
+      colSpan: "md:col-span-5",
+      icon: Cog,
+      iconBg: "bg-orange-500/10 text-[#EA580C] border-orange-500/15",
+      badge: "Industrial Precision",
+      badgeColor: "text-[#EA580C]",
+      title: "Rotary & Steam Systems",
+      titleSize: "text-xl sm:text-2xl",
+      desc: "Single-disc floor scrubbers, high-pressure jets, and dry steam sanitizers restore mirror-like clarity to tiles and upholstery.",
+      actionText: "See Before & After",
+      targetId: "studio",
+    },
+    {
+      id: "verified-team",
+      colSpan: "md:col-span-5",
+      icon: ShieldCheck,
+      iconBg: "bg-stone-900/5 text-zinc-900 border-stone-900/10",
+      badge: "Verified Specialists",
+      badgeColor: "text-stone-600",
+      title: "Uniformed & Background-Checked",
+      titleSize: "text-xl sm:text-2xl",
+      desc: "Punctual, verified professionals guided by a dedicated on-site supervisor with a complete room-by-room quality checklist.",
+      actionText: "Explore Home Packages",
+      targetId: "packages",
+    },
+    {
+      id: "express-slots",
+      colSpan: "md:col-span-7",
+      icon: Zap,
+      iconBg: "bg-orange-500/10 text-[#EA580C] border-orange-500/15",
+      badge: "Festive & Griha Pravesh Ready",
+      badgeColor: "text-[#EA580C]",
+      title: "Same-Day Express Slots & Clear Pricing",
+      titleSize: "text-xl sm:text-2xl lg:text-[1.65rem]",
+      desc: "Preparing for guests, festivals, or a new home move-in? Reserve morning or afternoon slots with upfront, zero-surprise pricing.",
+      actionText: "Check Instant Quote",
+      targetId: "enquiry",
+    },
+  ];
 
+  return (
+    <div
+      style={{ fontFamily: "'Mona Sans', sans-serif" }}
+      className="w-full overflow-hidden bg-[#FAF7F2] font-mona text-zinc-900 [&_*]:font-mona"
+    >
+      {/* =========================================================
+          SECTION: CRAFTED STANDARDS
+      ========================================================= */}
       <section
         id="services"
-        className="w-full py-10 sm:py-14 lg:py-20 xl:py-24 border-t border-stone-900/10"
+        className="w-full border-t border-stone-900/10 py-10 sm:py-14 lg:py-20 xl:py-24"
       >
-        {/* Main Container - Equal Section Padding */}
-
+        {/* Main Container */}
         <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
-          {/* ================= HEADER ================= */}
-
+          {/* HEADER */}
           <div className="mx-auto mb-9 w-full max-w-3xl text-center sm:mb-11 lg:mb-14">
-            <span className="mb-3 inline-block rounded-full bg-orange-700/10 px-3.5 py-1 text-xs font-semibold text-orange-800">
+            <span className="mb-3 inline-block rounded-full bg-orange-500/10 px-3.5 py-1 text-xs font-semibold text-[#EA580C]">
               Crafted Standards
             </span>
 
             <h2 className="text-[1.8rem] font-bold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-5xl">
               Why families trust{" "}
-              <span className="text-orange-700">
+              <span className="text-[#EA580C]">
                 Shri Swami Samarth Services
               </span>
             </h2>
@@ -134,152 +99,56 @@ const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </p>
           </div>
 
-          {/* ================= 12 COLUMN ASYMMETRIC BENTO GRID ================= */}
-
+          {/* 12 COLUMN ASYMMETRIC BENTO GRID */}
           <div className="grid grid-cols-1 items-stretch gap-4 sm:gap-5 md:grid-cols-12 lg:gap-6">
-            {/* CARD 1 - 7 Columns */}
+            {standards.map((item) => {
+              const IconComponent = item.icon;
 
-            <SpotlightTiltCard
-              className="
-        md:col-span-7
-        rounded-2xl sm:rounded-[2rem]
-        border border-stone-900/10
-        bg-[#F3EDE2]
-        p-5 sm:p-7 lg:p-8 xl:p-10
-        shadow-sm transition-shadow duration-300
-        hover:shadow-xl
-      "
-            >
-              <div className="flex h-full flex-col justify-between">
-                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-emerald-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
-                  <Leaf className="h-5 w-5 sm:h-6 sm:w-6" />
+              return (
+                <div
+                  key={item.id}
+                  style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                  className={`${item.colSpan} group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-stone-900/10 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(24,24,27,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-900/15 hover:shadow-[0_20px_48px_-16px_rgba(24,24,27,0.11)] sm:rounded-[2rem] sm:p-8 lg:p-9`}
+                >
+                  {/* Top Icon */}
+                  <div
+                    className={`mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mb-8 ${item.iconBg}`}
+                  >
+                    <IconComponent className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+
+                  {/* Text Content */}
+                  <div>
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-wider sm:text-xs ${item.badgeColor}`}
+                    >
+                      {item.badge}
+                    </span>
+
+                    <h3
+                      className={`mb-2.5 mt-1.5 font-bold tracking-[-0.02em] text-zinc-900 ${item.titleSize}`}
+                    >
+                      {item.title}
+                    </h3>
+
+                    <p className="text-[14px] leading-relaxed text-stone-600 sm:text-[15px]">
+                      {item.desc}
+                    </p>
+
+                    {/* Common 14px Apple-style Micro Action */}
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.targetId)}
+                      style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                      className="mt-5 inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-semibold text-[#EA580C] transition-colors hover:text-[#D94E07]"
+                    >
+                      <span>{item.actionText}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </button>
+                  </div>
                 </div>
-
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 sm:text-xs">
-                    100% Child &amp; Pet Safe
-                  </span>
-
-                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl lg:text-3xl">
-                    Eco-Safe Hospital-Grade Solutions
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-                    Zero harsh hydrochloric acid fumes. Our pH-balanced,
-                    biodegradable solutions eliminate 99.9% germs while
-                    protecting Italian marble, granite, and chrome finishes.
-                  </p>
-                </div>
-              </div>
-            </SpotlightTiltCard>
-
-            {/* CARD 2 - 5 Columns */}
-
-            <SpotlightTiltCard
-              className="
-        md:col-span-5
-        rounded-2xl sm:rounded-[2rem]
-        border border-stone-900/10
-        bg-[#F3EDE2]
-        p-5 sm:p-7 lg:p-8 xl:p-10
-        shadow-sm transition-shadow duration-300
-        hover:shadow-xl
-      "
-            >
-              <div className="flex h-full flex-col justify-between">
-                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-orange-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
-                  <Cog className="h-5 w-5 sm:h-6 sm:w-6" />
-                </div>
-
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 sm:text-xs">
-                    Industrial Precision
-                  </span>
-
-                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
-                    Rotary &amp; Steam Systems
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-                    Single-disc floor scrubbers, high-pressure jets, and dry
-                    steam sanitizers restore mirror-like clarity to tiles and
-                    upholstery.
-                  </p>
-                </div>
-              </div>
-            </SpotlightTiltCard>
-
-            {/* CARD 3 - 5 Columns */}
-
-            <SpotlightTiltCard
-              className="
-        md:col-span-5
-        rounded-2xl sm:rounded-[2rem]
-        border border-stone-900/10
-        bg-[#F3EDE2]
-        p-5 sm:p-7 lg:p-8 xl:p-10
-        shadow-sm transition-shadow duration-300
-        hover:shadow-xl
-      "
-            >
-              <div className="flex h-full flex-col justify-between">
-                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-zinc-900 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
-                  <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
-                </div>
-
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-600 sm:text-xs">
-                    Verified Specialists
-                  </span>
-
-                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
-                    Uniformed &amp; Background-Checked
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-                    Punctual, verified professionals guided by a dedicated
-                    on-site supervisor with a complete room-by-room quality
-                    checklist.
-                  </p>
-                </div>
-              </div>
-            </SpotlightTiltCard>
-
-            {/* CARD 4 - 7 Columns */}
-
-            <SpotlightTiltCard
-              className="
-        md:col-span-7
-        rounded-2xl sm:rounded-[2rem]
-        border border-stone-900/10
-        bg-[#F3EDE2]
-        p-5 sm:p-7 lg:p-8 xl:p-10
-        shadow-sm transition-shadow duration-300
-        hover:shadow-xl
-      "
-            >
-              <div className="flex h-full flex-col justify-between">
-                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-orange-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
-                  <Zap className="h-5 w-5 sm:h-6 sm:w-6" />
-                </div>
-
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 sm:text-xs">
-                    Festive &amp; Griha Pravesh Ready
-                  </span>
-
-                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl lg:text-3xl">
-                    Same-Day Express Slots &amp; Clear Pricing
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-                    Preparing for guests, festivals, or a new home move-in?
-                    Reserve morning or afternoon slots with upfront,
-                    zero-surprise pricing.
-                  </p>
-                </div>
-              </div>
-            </SpotlightTiltCard>
+              );
+            })}
           </div>
         </div>
       </section>

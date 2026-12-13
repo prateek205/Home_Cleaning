@@ -1,11 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import {
-  Sparkles,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Images,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import CtaButton from "../Utils/CTAButtons";
 import "../index.css";
 
@@ -14,36 +8,31 @@ const DEFAULT_HERO_ZONES = [
     id: "living",
     shortName: "Living Hall",
     label: "Living Hall & Sofa",
-    price: "Starting ₹799",
-    imageUrl: "/homeCleaningImages/hero-1.avif",
+    imageUrl: "/homeCleaningImages/hall-2.png",
   },
   {
     id: "kitchen",
     shortName: "Kitchen",
-    label: "Modular Kitchen & Chimney",
-    price: "Starting ₹1,199",
-    imageUrl: "/homeCleaningImages/hero-4.avif",
+    label: "Modular Kitchen",
+    imageUrl: "/homeCleaningImages/kitchen-2.jpeg",
   },
   {
     id: "bathroom",
     shortName: "Bathroom",
     label: "Bathroom Descaling",
-    price: "Starting ₹699",
-    imageUrl: "/homeCleaningImages/hero-5.avif",
+    imageUrl: "/homeCleaningImages/washroom-2.jpeg",
   },
   {
     id: "bedroom",
     shortName: "Bedroom",
     label: "Bedroom & Mattress",
-    price: "Starting ₹799",
-    imageUrl: "/homeCleaningImages/hero-3.avif",
+    imageUrl: "/homeCleaningImages/bedroom-2.jpeg",
   },
   {
     id: "balcony",
     shortName: "Balcony",
     label: "Balcony & Terrace",
-    price: "Starting ₹599",
-    imageUrl: "/homeCleaningImages/hero-2.avif",
+    imageUrl: "/homeCleaningImages/balcony-2.jpeg",
   },
 ];
 
@@ -57,8 +46,6 @@ const Home = ({
   const [swiperIndex, setSwiperIndex] = useState(0);
   const [swiperPaused, setSwiperPaused] = useState(false);
   const swipeStartXRef = useRef(null);
-
-  const activeZone = zones[swiperIndex] || zones[0];
 
   const goToSlide = useCallback(
     (nextIdx) => {
@@ -166,19 +153,30 @@ const Home = ({
   };
 
   return (
-    <section className="relative py-10 sm:py-12 lg:py-16 xl:py-20 bg-[#FAF7F2] text-zinc-900 overflow-hidden font-mona">
+    <section
+      style={{ fontFamily: "'Mona Sans', sans-serif" }}
+      className="relative py-10 sm:py-12 lg:py-16 xl:py-20 bg-[#FAF7F2] text-zinc-900 overflow-hidden font-mona"
+    >
       {/* Ambient Glow */}
       <div className="pointer-events-none absolute -top-20 left-1/4 w-[440px] h-[440px] rounded-full bg-orange-500/10 blur-3xl" />
-
       <div className="pointer-events-none absolute top-40 right-1/5 w-[380px] h-[380px] rounded-full bg-amber-500/10 blur-3xl" />
 
       {/* Main Container */}
-
       <div className="relative z-10 mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
         <div className="grid grid-cols-1 items-center justify-items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
           {/* LEFT COLUMN */}
-          <div className="mx-auto flex w-full max-w-[620px] flex-col items-center text-center lg:items-start lg:text-left">
-            <h1 className="w-full text-center text-[2.5rem] font-bold leading-[1.06] tracking-[-0.035em] text-[#1C1917] sm:text-6xl xl:text-[4.65rem] lg:text-left">
+          <div
+            style={{ fontFamily: "'Mona Sans', sans-serif" }}
+            className="mx-auto flex w-full max-w-[620px] flex-col items-center text-center lg:items-start lg:text-left"
+          >
+            {/* Apple-Style Subtle Eyebrow Pill */}
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#EA580C]/20 bg-orange-500/8 px-3.5 py-1.5 text-xs font-semibold text-[#EA580C]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#EA580C]" />
+              <span>॥ श्री स्वामी समर्थ ॥ • Deep Home Cleaning</span>
+            </div>
+
+            {/* Hero Headline */}
+            <h1 className="w-full text-center text-[2.5rem] font-bold leading-[1.05] tracking-[-0.035em] text-zinc-950 sm:text-6xl lg:text-left xl:text-[4.5rem]">
               <span className="block whitespace-nowrap">Clean Home.</span>
 
               <span className="mt-1.5 inline-grid align-bottom">
@@ -206,77 +204,73 @@ const Home = ({
             </h1>
 
             {/* Subtitle */}
-            <p className="mx-auto mt-6 max-w-xl text-center text-base leading-relaxed text-stone-600 sm:text-xl lg:mx-0 lg:text-left lg:text-[1.25rem]">
+            <p className="mx-auto mt-6 max-w-[540px] text-center text-[16px] font-normal leading-[1.6] text-stone-600 sm:text-[18px] lg:mx-0 lg:text-left lg:text-[19px]">
               Precision deep cleaning for balconies, kitchens, washrooms,
-              bedrooms, and living halls. Eco-safe solutions &amp; machine
-              buffing delivered with devotional care.
+              bedrooms, and living halls. Eco-safe solutions & machine buffing
+              delivered with devotional care.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="home-cta-buttons mt-8 flex w-full flex-row items-center justify-center gap-2 sm:mt-9 sm:gap-3 lg:justify-start">
-              <div className="min-w-0 flex-1">
+            {/* Common CTA Buttons (Unified 14px Mona Sans, Apple Light Theme) */}
+            <div className="home-cta-buttons mt-8 flex w-full flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row lg:justify-start">
+              <div className="w-full sm:w-auto">
                 <CtaButton
                   variant="saffron"
-                  size="sm"
+                  size="md"
+                  fullWidth
                   onClick={() => handleActionNav("enquiry")}
-                  iconRight={
-                    <ArrowRight className="cta-arrow h-3.5 w-3.5 shrink-0 sm:h-5 sm:w-5" />
-                  }
+                  iconRight={<ArrowRight className="h-4 w-4 shrink-0" />}
                 >
-                  <span className="block whitespace-nowrap text-[10px] min-[375px]:text-[11px] sm:text-sm">
-                    Calculate Enquiry
-                  </span>
+                  Calculate Enquiry
                 </CtaButton>
               </div>
 
-              <div className="min-w-0 flex-1">
+              <div className="w-full sm:w-auto">
                 <CtaButton
                   variant="outline"
-                  size="sm"
+                  size="md"
+                  fullWidth
                   onClick={() => handleActionNav("studio")}
                 >
-                  <span className="block whitespace-nowrap text-[10px] min-[375px]:text-[11px] sm:text-sm">
-                    Compare Before &amp; After
-                  </span>
+                  Compare Before & After
                 </CtaButton>
               </div>
             </div>
 
-            {/* Trust Metrics */}
-            <div className="mt-9 grid w-full grid-cols-2 gap-x-3 gap-y-5 border-t border-stone-900/10 pt-6 text-center sm:mt-11 sm:grid-cols-4 sm:gap-5 sm:pt-7 lg:text-left">
+            {/* Apple-Style Clean Trust Metrics */}
+            <div className="mt-10 grid w-full grid-cols-2 gap-x-4 gap-y-6 border-t border-stone-900/10 pt-7 text-center sm:mt-12 sm:grid-cols-4 sm:gap-6 lg:text-left">
               <div>
-                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-900 sm:text-3xl">
+                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-950 sm:text-[28px]">
                   2,500+
                 </div>
-                <div className="mt-1 text-xs font-medium text-stone-600">
+                <div className="mt-1 text-[13px] font-medium text-stone-500">
                   Happy Homes
                 </div>
               </div>
 
               <div>
-                <div className="text-2xl font-bold tracking-[-0.03em] text-orange-700 sm:text-3xl">
-                  4.9★
+                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-950 sm:text-[28px]">
+                  4.9<span className="ml-0.5 text-[#EA580C]">★</span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-stone-600">
+                <div className="mt-1 text-[13px] font-medium text-stone-500">
                   Google Rating
                 </div>
               </div>
 
               <div>
-                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-900 sm:text-3xl">
+                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-950 sm:text-[28px]">
                   5 Zones
                 </div>
-                <div className="mt-1 text-xs font-medium text-stone-600">
+                <div className="mt-1 text-[13px] font-medium text-stone-500">
                   Specialized Care
                 </div>
               </div>
 
               <div>
-                <div className="text-2xl font-bold tracking-[-0.03em] text-emerald-700 sm:text-3xl">
+                <div className="text-2xl font-bold tracking-[-0.03em] text-zinc-950 sm:text-[28px]">
                   100%
                 </div>
-                <div className="mt-1 text-xs font-medium text-stone-600">
-                  Eco-Safe &amp; Acid-Free
+                <div className="mt-1 text-[13px] font-medium text-stone-500">
+                  Eco-Safe & Acid-Free
                 </div>
               </div>
             </div>
@@ -284,8 +278,8 @@ const Home = ({
 
           {/* RIGHT COLUMN */}
           <div className="relative mx-auto w-full max-w-[680px]">
-            <div className="w-full rounded-[1.5rem] border border-stone-900/10 bg-white p-3 shadow-[0_24px_60px_-18px_rgba(24,24,27,0.12)] transition-transform duration-500 hover:scale-[1.008] sm:rounded-[2rem] sm:p-5">
-              {/* Image Slider */}
+            <div className="w-full rounded-[1.5rem] border border-stone-900/10 bg-white p-3 shadow-[0_24px_60px_-18px_rgba(24,24,27,0.12)] sm:rounded-[2rem] sm:p-4">
+              {/* Image Slider (Zero inner slide padding - Edge-to-Edge Full Bleed) */}
               <div
                 onMouseEnter={() => setSwiperPaused(true)}
                 onMouseLeave={() => setSwiperPaused(false)}
@@ -293,7 +287,7 @@ const Home = ({
                 onMouseUp={handlePointerUp}
                 onTouchStart={handlePointerDown}
                 onTouchEnd={handlePointerUp}
-                className="relative h-[350px] w-full cursor-grab select-none overflow-hidden rounded-2xl border border-stone-900/10 bg-[#F3EDE2] active:cursor-grabbing sm:h-[410px]"
+                className="group/slider relative h-[350px] w-full cursor-grab select-none overflow-hidden rounded-2xl border border-stone-900/10 bg-[#F3EDE2] active:cursor-grabbing sm:h-[410px] sm:rounded-[1.35rem]"
               >
                 {/* Horizontal Sliding Track */}
                 <div
@@ -306,47 +300,27 @@ const Home = ({
                     <div
                       key={item.id}
                       onClick={() => goToSlide(idx)}
-                      className="flex h-full w-full flex-shrink-0 cursor-pointer items-center justify-center p-2 sm:p-2.5"
+                      className="relative h-full w-full flex-shrink-0 cursor-pointer overflow-hidden"
                     >
-                      <div className="relative h-full w-full overflow-hidden rounded-xl border border-stone-900/10 bg-white shadow-md">
-                        <img
-                          src={item.imageUrl}
-                          alt={`${item.label} Spotless Deep Clean`}
-                          draggable={false}
-                          className="animate-ken-burns h-full w-full object-cover brightness-[1.04] contrast-[1.04] saturate-[1.12]"
-                        />
+                      <img
+                        src={item.imageUrl}
+                        alt={`${item.label} Spotless Deep Clean`}
+                        draggable={false}
+                        className="h-full w-full origin-bottom scale-[1.16] object-cover object-bottom brightness-[1.03] contrast-[1.03] saturate-[1.1] transition-transform duration-700"
+                      />
 
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
 
-                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
-                          <div>
-                            <div className="text-sm font-bold tracking-tight drop-shadow sm:text-base">
-                              {item.label}
-                            </div>
-
-                            <div className="text-[11px] font-medium text-white/85">
-                              Swipe sideways or compare Before &amp; After
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleActionNav("studio");
-                            }}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-orange-600"
-                            aria-label={`Inspect ${item.label}`}
-                          >
-                            <ArrowRight className="h-4 w-4" />
-                          </button>
+                      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white sm:bottom-5 sm:left-5">
+                        <div className="text-sm font-semibold tracking-tight drop-shadow sm:text-base">
+                          {item.label}
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Previous Button */}
+                {/* Apple-Style Frosted Glass Previous Button */}
                 <button
                   type="button"
                   onClick={(e) => {
@@ -354,12 +328,12 @@ const Home = ({
                     goToSlide(swiperIndex - 1);
                   }}
                   aria-label="Previous room slide"
-                  className="absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-stone-900/10 bg-white/90 text-zinc-900 shadow-md backdrop-blur-md transition-transform hover:scale-105 hover:bg-white"
+                  className="absolute left-3.5 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-[0_4px_16px_rgba(0,0,0,0.18)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/45 active:scale-95 sm:h-10 sm:w-10"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeft className="h-4 w-4 stroke-[2.25] sm:h-[18px] sm:w-[18px]" />
                 </button>
 
-                {/* Next Button */}
+                {/* Apple-Style Frosted Glass Next Button */}
                 <button
                   type="button"
                   onClick={(e) => {
@@ -367,13 +341,13 @@ const Home = ({
                     goToSlide(swiperIndex + 1);
                   }}
                   aria-label="Next room slide"
-                  className="absolute right-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-stone-900/10 bg-white/90 text-zinc-900 shadow-md backdrop-blur-md transition-transform hover:scale-105 hover:bg-white"
+                  className="absolute right-3.5 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-[0_4px_16px_rgba(0,0,0,0.18)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/45 active:scale-95 sm:h-10 sm:w-10"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRight className="h-4 w-4 stroke-[2.25] sm:h-[18px] sm:w-[18px]" />
                 </button>
 
-                {/* Pagination */}
-                <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 backdrop-blur-md">
+                {/* Apple-Style Pagination Pills */}
+                <div className="absolute bottom-4 right-4 z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 backdrop-blur-md sm:bottom-5 sm:right-5">
                   {zones.map((item, idx) => (
                     <button
                       key={item.id}
@@ -385,40 +359,47 @@ const Home = ({
                       aria-label={`Go to ${item.shortName}`}
                       className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                         idx === swiperIndex
-                          ? "w-5 bg-white"
-                          : "w-1.5 bg-white/50 hover:bg-white/80"
+                          ? "w-4 bg-white"
+                          : "w-1.5 bg-white/45 hover:bg-white/80"
                       }`}
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Bottom Room Quick Pills */}
-              <div className="flex flex-col items-center gap-3 px-1 pt-3.5">
-                <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  {zones.map((z, idx) => (
-                    <button
-                      key={z.id}
-                      type="button"
-                      onClick={() => goToSlide(idx)}
-                      className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-                        idx === swiperIndex
-                          ? "bg-zinc-900 text-white shadow-sm"
-                          : "bg-[#F3EDE2] text-zinc-800 hover:bg-stone-900/10"
-                      }`}
-                    >
-                      {z.shortName}
-                    </button>
-                  ))}
+              {/* Bottom Room Quick Pills (Apple-style Light Theme & Common 14px Font) */}
+              <div className="flex flex-col items-center gap-3.5 px-1 pt-4">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {zones.map((z, idx) => {
+                    const isSelected = idx === swiperIndex;
+
+                    return (
+                      <button
+                        key={z.id}
+                        type="button"
+                        onClick={() => goToSlide(idx)}
+                        style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-[14px] transition-all duration-200 active:scale-[0.97] ${
+                          isSelected
+                            ? "border border-[#EA580C]/25 bg-orange-500/12 font-semibold text-[#EA580C] shadow-[0_1px_2px_rgba(234,88,12,0.08)]"
+                            : "border border-stone-900/10 bg-[#FAF7F2] font-medium text-zinc-700 hover:bg-[#F3EDE2] hover:text-zinc-950"
+                        }`}
+                      >
+                        {z.shortName}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* Compare Button */}
+                {/* Compare Button (Common 14px Font & Clean Micro-interaction) */}
                 <button
                   type="button"
                   onClick={() => handleActionNav("studio")}
-                  className="cursor-pointer text-center text-xs font-semibold text-orange-700 hover:underline"
+                  style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                  className="group inline-flex cursor-pointer items-center gap-1.5 pt-0.5 text-center text-[14px] font-semibold text-[#EA580C] transition-colors hover:text-[#D94E07]"
                 >
-                  Compare Before &amp; After →
+                  <span>Compare Before & After</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
               </div>
             </div>

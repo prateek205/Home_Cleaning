@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, CheckCircle2, Wand2, MoveHorizontal } from "lucide-react";
-import { openWhatsAppMessage } from "../Utils/CTAButtons";
+import CtaButton, { openWhatsAppMessage } from "../Utils/CTAButtons";
 import "../index.css";
 
 const DEFAULT_TRANSFORM_ZONES = {
@@ -9,7 +9,6 @@ const DEFAULT_TRANSFORM_ZONES = {
     num: "01",
     shortName: "Balcony",
     label: "Balcony & Terrace",
-    price: "Starting ₹599",
     beforeImg: "/homeCleaningImages/balcony-1.jpeg",
     afterImg: "/homeCleaningImages/balcony-2.jpeg",
     desc: "Complete removal of monsoon moss, dry leaves, clutter, and dust—leaving your balcony tiles mirror-bright and ready for morning tea.",
@@ -26,7 +25,6 @@ const DEFAULT_TRANSFORM_ZONES = {
     num: "02",
     shortName: "Bedroom",
     label: "Bedroom & Mattress",
-    price: "Starting ₹799",
     beforeImg: "/homeCleaningImages/bedroom-1.jpeg",
     afterImg: "/homeCleaningImages/bedroom-2.jpeg",
     desc: "Deep HEPA mattress vacuuming, hotel-grade bed dressing, wardrobe polishing, and dust-free ceiling fans & window tracks.",
@@ -43,7 +41,6 @@ const DEFAULT_TRANSFORM_ZONES = {
     num: "03",
     shortName: "Kitchen",
     label: "Modular Kitchen & Chimney",
-    price: "Starting ₹1,199",
     beforeImg: "/homeCleaningImages/kitchen-1.jpeg",
     afterImg: "/homeCleaningImages/kitchen-2.jpeg",
     desc: "Heavy-duty food-safe degreasing that cuts through stubborn masala splatters and oil film on wall tiles, gas stove, and granite.",
@@ -60,7 +57,6 @@ const DEFAULT_TRANSFORM_ZONES = {
     num: "04",
     shortName: "Bathroom",
     label: "Bathroom Descaling",
-    price: "Starting ₹699",
     beforeImg: "/homeCleaningImages/washroom-1.jpeg",
     afterImg: "/homeCleaningImages/washroom-2.jpeg",
     desc: "Acid-free removal of stubborn hard-water stains, limescale, and yellow deposits—restoring sparkling white tiles and mirror-finish taps.",
@@ -77,7 +73,6 @@ const DEFAULT_TRANSFORM_ZONES = {
     num: "05",
     shortName: "Living Hall",
     label: "Living Hall & Sofa",
-    price: "Starting ₹799",
     beforeImg: "/homeCleaningImages/hall-1.png",
     afterImg: "/homeCleaningImages/hall-2.png",
     desc: "Deep sofa fabric vacuuming & shampooing, glass center-table polishing, and high-gloss vitrified floor buffing for a welcoming living room.",
@@ -106,7 +101,6 @@ const Transform = ({
   // ==========================================
   // AUTO-COMPARE SWEEP ANIMATION
   // ==========================================
-
   useEffect(() => {
     if (!autoSweep) return;
 
@@ -127,7 +121,6 @@ const Transform = ({
   // ==========================================
   // UPDATE SLIDER FROM POINTER POSITION
   // ==========================================
-
   const updateFromClientX = useCallback((clientX) => {
     if (!stageRef.current) return;
 
@@ -142,7 +135,6 @@ const Transform = ({
   // ==========================================
   // MOUSE / TOUCH DRAG LISTENERS
   // ==========================================
-
   useEffect(() => {
     if (!dragging) return;
 
@@ -176,7 +168,6 @@ const Transform = ({
   // ==========================================
   // START SLIDER DRAG
   // ==========================================
-
   const startDrag = (clientX) => {
     setDragging(true);
     setAutoSweep(false);
@@ -186,7 +177,6 @@ const Transform = ({
   // ==========================================
   // ZONE SELECTOR
   // ==========================================
-
   const handleZoneClick = (id) => {
     setAutoSweep(false);
     setSliderPct(50);
@@ -196,7 +186,6 @@ const Transform = ({
   // ==========================================
   // NAVIGATE TO QUOTE SECTION
   // ==========================================
-
   const handleGoToQuote = () => {
     const quoteEl = document.getElementById("enquiry");
 
@@ -211,7 +200,6 @@ const Transform = ({
         behavior: "smooth",
       });
     } else {
-      // Fallback for another page or route
       onNavigate("enquiry");
 
       window.scrollTo({
@@ -224,12 +212,12 @@ const Transform = ({
   return (
     <section
       id="studio"
+      style={{ fontFamily: "'Mona Sans', sans-serif" }}
       className="w-full overflow-hidden border-t border-stone-900/10 bg-[#F3EDE2] py-10 font-mona text-zinc-900 sm:py-14 lg:py-20 xl:py-28 [&_*]:font-mona"
     >
       {/* ==========================================
           MAIN CONTAINER
       ========================================== */}
-
       <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
         {/* SECTION HEADER */}
         <div className="mx-auto mb-8 w-full max-w-3xl text-center sm:mb-10 lg:mb-12">
@@ -248,9 +236,9 @@ const Transform = ({
           </p>
         </div>
 
-        {/* ZONE SELECTOR */}
+        {/* ZONE SELECTOR (Apple-style Light Segmented Control & Common 14px Font) */}
         <div className="mb-7 flex w-full justify-center sm:mb-9 lg:mb-10">
-          <div className="inline-flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-stone-900/10 bg-white/90 p-1.5 shadow-sm backdrop-blur-md sm:w-auto sm:rounded-full">
+          <div className="inline-flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-stone-900/10 bg-white/90 p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] backdrop-blur-md sm:w-auto sm:rounded-full">
             {Object.values(zones).map((z) => {
               const isActive = z.id === activeZoneId;
 
@@ -260,22 +248,22 @@ const Transform = ({
                   type="button"
                   onClick={() => handleZoneClick(z.id)}
                   aria-pressed={isActive}
-                  className={`cursor-pointer rounded-full px-3.5 py-2.5 text-[11px] font-semibold transition-all duration-300 sm:px-5 sm:text-sm ${
+                  style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                  className={`cursor-pointer rounded-full px-4 py-2 text-[14px] transition-all duration-200 active:scale-[0.97] ${
                     isActive
-                      ? "scale-[1.03] bg-zinc-900 text-white shadow-md"
-                      : "bg-transparent text-zinc-700 hover:bg-[#F3EDE2]/70 hover:text-zinc-900"
+                      ? "bg-orange-500/12 font-semibold text-[#EA580C] border border-[#EA580C]/25 shadow-[0_1px_2px_rgba(234,88,12,0.08)]"
+                      : "border border-transparent bg-transparent font-medium text-zinc-700 hover:bg-[#FAF7F2] hover:text-zinc-950"
                   }`}
                 >
                   <span
                     className={
                       isActive
-                        ? "mr-1.5 text-amber-400"
-                        : "mr-1.5 text-orange-700"
+                        ? "mr-1.5 text-[#EA580C]"
+                        : "mr-1.5 text-stone-400"
                     }
                   >
                     {z.num}.
                   </span>
-
                   {z.shortName}
                 </button>
               );
@@ -343,19 +331,19 @@ const Transform = ({
               </div>
             </div>
 
-            {/* AUTO-SWEEP CONTROL BAR */}
+            {/* AUTO-SWEEP CONTROL BAR (Common 14px Font & Apple Light Theme) */}
             <div className="mt-3 flex flex-col flex-wrap items-center justify-between gap-3 px-1 text-center sm:mt-4 sm:flex-row sm:text-left">
               <button
                 type="button"
                 onClick={() => setAutoSweep((prev) => !prev)}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+                style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[14px] transition-all duration-200 active:scale-[0.98] ${
                   autoSweep
-                    ? "border-orange-700 bg-orange-700 text-white"
-                    : "border-stone-900/10 bg-[#F3EDE2] text-zinc-900 hover:bg-stone-900/10"
+                    ? "border-[#EA580C] bg-[#EA580C] font-semibold text-white shadow-[0_2px_10px_-2px_rgba(234,88,12,0.35)]"
+                    : "border-stone-900/12 bg-white/90 font-medium text-zinc-900 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:bg-[#F5EFE6]"
                 }`}
               >
-                <Wand2 className="h-3.5 w-3.5" />
-
+                <Wand2 className="h-4 w-4" />
                 <span>
                   {autoSweep ? "Stop Auto-Sweep" : "Auto-Compare Sweep"}
                 </span>
@@ -366,164 +354,263 @@ const Transform = ({
               </span>
             </div>
 
-            {/* CLEANING EQUIPMENT STRIP */}
-            <div className="relative mt-3 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-stone-900/10 bg-gradient-to-r from-[#FAF7F2] via-white to-[#F3EDE2] px-2.5 py-2.5 shadow-sm sm:mt-4 sm:gap-4 sm:rounded-2xl sm:px-3.5">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
-                <div className="relative flex h-12 w-48 flex-shrink-0 items-end overflow-hidden sm:w-56">
-                  <div className="animate-trail-shine absolute bottom-1 left-3 h-1.5 rounded-full bg-gradient-to-r from-amber-400/30 via-emerald-400/70 to-amber-300" />
+            {/* ATTRACTIVE 3D-STYLE CARTOON CLEANING STRIP */}
+            <div
+              style={{ fontFamily: "'Mona Sans', sans-serif" }}
+              className="relative mt-4 flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-stone-900/10 bg-gradient-to-r from-[#FAF7F2] via-white to-[#F5EFE6] px-4 py-3 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.06)] sm:rounded-[1.25rem] sm:px-5"
+            >
+              {/* Subtle Floor Reflection Line */}
+              <div className="pointer-events-none absolute bottom-2 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-transparent via-stone-900/10 to-transparent" />
 
-                  <div className="animate-machine-glide relative z-10 flex items-end">
-                    <svg
-                      viewBox="0 0 84 64"
-                      className="h-11 w-14 drop-shadow-sm"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M16 8 L26 8 L34 38"
-                        stroke="#18181B"
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+              {/* LEFT: 3D-Styled Rotary Scrubber Gliding & Leaving Sparkle Trail */}
+              <div className="relative flex h-14 min-w-0 flex-1 items-end overflow-hidden">
+                {/* Glowing Clean Trail Behind Machine */}
+                <div className="animate-trail-shine absolute bottom-1.5 left-2 h-2 rounded-full bg-gradient-to-r from-orange-400/20 via-amber-400/60 to-emerald-400/70 blur-[1px]" />
 
-                      <rect
-                        x="20"
-                        y="14"
-                        width="12"
-                        height="18"
-                        rx="4"
-                        fill="#EA580C"
-                      />
-
-                      <rect
-                        x="22"
-                        y="17"
-                        width="8"
-                        height="5"
-                        rx="1.5"
-                        fill="#FDE68A"
-                      />
-
-                      <rect
-                        x="30"
-                        y="32"
-                        width="24"
-                        height="14"
-                        rx="5"
-                        fill="#18181B"
-                      />
-
-                      <rect
-                        x="34"
-                        y="35"
-                        width="16"
-                        height="4"
-                        rx="2"
-                        fill="#F59E0B"
-                      />
-
-                      <circle
-                        cx="27"
-                        cy="48"
-                        r="5"
-                        fill="#3F3F46"
-                        stroke="#18181B"
-                        strokeWidth="2"
-                      />
-
-                      <circle cx="27" cy="48" r="1.8" fill="#E4E4E7" />
-
-                      <ellipse
-                        cx="46"
-                        cy="53"
-                        rx="18"
-                        ry="4.5"
-                        fill="#D97706"
-                        className="animate-pad-spin"
-                      />
-
-                      <ellipse
-                        cx="46"
-                        cy="55.5"
-                        rx="20"
-                        ry="3"
-                        fill="#15803D"
-                        opacity="0.85"
-                      />
-
-                      <path
-                        className="sparkle-glint"
-                        d="M70 40 L72 45 L77 47 L72 49 L70 54 L68 49 L63 47 L68 45 Z"
-                        fill="#F59E0B"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-shrink-0 items-center gap-2.5 border-l border-stone-900/10 pl-2">
-                <svg
-                  viewBox="0 0 64 64"
-                  className="h-11 w-11"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8 34 L34 34 L31 56 C30.8 57.5 29.5 58.5 28 58.5 L14 58.5 C12.5 58.5 11.2 57.5 11 56 L8 34 Z"
-                    fill="#C2410C"
-                  />
-
-                  <rect
-                    x="7"
-                    y="31"
-                    width="28"
-                    height="4"
-                    rx="2"
-                    fill="#9A3412"
-                  />
-
-                  <path
-                    d="M11 32 C11 24, 31 24, 31 32"
-                    stroke="#57534E"
-                    strokeWidth="2"
+                {/* Gliding Scrubber Character */}
+                <div className="animate-machine-glide relative z-10 flex items-end">
+                  <svg
+                    viewBox="0 0 110 72"
+                    className="h-13 w-20 drop-shadow-[0_6px_10px_rgba(234,88,12,0.18)]"
                     fill="none"
-                  />
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#FB923C" />
+                        <stop offset="100%" stopColor="#C2410C" />
+                      </linearGradient>
+                      <linearGradient
+                        id="motorGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor="#3F3F46" />
+                        <stop offset="100%" stopColor="#18181B" />
+                      </linearGradient>
+                      <linearGradient id="padGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="#F59E0B" />
+                        <stop offset="50%" stopColor="#FDE68A" />
+                        <stop offset="100%" stopColor="#D97706" />
+                      </linearGradient>
+                    </defs>
 
-                  <g className="animate-mop-swish">
-                    <line
-                      x1="46"
-                      y1="6"
-                      x2="46"
-                      y2="46"
-                      stroke="#18181B"
-                      strokeWidth="3"
+                    {/* Ergonomic Handle */}
+                    <path
+                      d="M18 10 C24 10, 28 12, 31 20 L40 44"
+                      stroke="#27272A"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                    />
+                    {/* Soft Orange Grip */}
+                    <path
+                      d="M14 10 L23 10"
+                      stroke="#EA580C"
+                      strokeWidth="5.5"
                       strokeLinecap="round"
                     />
 
+                    {/* Solution Tank with 3D Highlight */}
                     <rect
-                      x="43.5"
-                      y="14"
-                      width="5"
-                      height="9"
+                      x="23"
+                      y="18"
+                      width="15"
+                      height="21"
+                      rx="6"
+                      fill="url(#bodyGrad)"
+                    />
+                    <rect
+                      x="26"
+                      y="21"
+                      width="4"
+                      height="13"
                       rx="2"
+                      fill="#FFEDD5"
+                      opacity="0.65"
+                    />
+
+                    {/* Motor Dome */}
+                    <rect
+                      x="35"
+                      y="36"
+                      width="28"
+                      height="16"
+                      rx="8"
+                      fill="url(#motorGrad)"
+                    />
+                    {/* Metallic Accent Stripe */}
+                    <rect
+                      x="40"
+                      y="40"
+                      width="18"
+                      height="3.5"
+                      rx="1.75"
                       fill="#F59E0B"
                     />
 
-                    <ellipse cx="46" cy="48" rx="9" ry="3.5" fill="#EA580C" />
+                    {/* Cute Wheel */}
+                    <circle cx="32" cy="54" r="6" fill="#27272A" />
+                    <circle cx="32" cy="54" r="2.5" fill="#F4F4F5" />
 
+                    {/* Spinning Buffing Pad */}
+                    <ellipse
+                      cx="54"
+                      cy="59"
+                      rx="22"
+                      ry="5"
+                      fill="url(#padGrad)"
+                      className="animate-pad-spin"
+                    />
+                    {/* Floor Shine Contact */}
+                    <ellipse
+                      cx="54"
+                      cy="62.5"
+                      rx="25"
+                      ry="2.5"
+                      fill="#10B981"
+                      opacity="0.45"
+                    />
+
+                    {/* Animated Sparkles Ahead */}
                     <path
-                      d="M36 50 Q46 61 56 50 L58 56 Q46 62 34 56 Z"
+                      className="sparkle-glint"
+                      d="M86 42 L88.5 48 L94.5 50.5 L88.5 53 L86 59 L83.5 53 L77.5 50.5 L83.5 48 Z"
+                      fill="#F59E0B"
+                    />
+                    <circle
+                      cx="97"
+                      cy="38"
+                      r="2"
+                      fill="#EA580C"
+                      className="animate-ping"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              {/* CENTER: Subtle Live Tag (Hidden on very small screens) */}
+              <div className="hidden flex-col items-center text-center sm:flex">
+                <span className="rounded-full border border-[#EA580C]/20 bg-orange-500/8 px-3 py-0.5 text-[11px] font-semibold text-[#EA580C]">
+                  Rotary Buff + Eco-Steam
+                </span>
+                <span className="mt-1 text-[11px] font-medium text-stone-500">
+                  99.9% Germ-Free Finish
+                </span>
+              </div>
+
+              {/* RIGHT: Cute 3D Bucket, Swishing Mop & Floating Bubbles */}
+              <div className="relative flex flex-shrink-0 items-center border-l border-stone-900/10 pl-3 sm:pl-4">
+                <svg
+                  viewBox="0 0 76 72"
+                  className="h-13 w-14 drop-shadow-[0_4px_8px_rgba(24,24,27,0.1)]"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <linearGradient id="bucketGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#EA580C" />
+                      <stop offset="100%" stopColor="#9A3412" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Floating Soap Bubbles */}
+                  <circle
+                    cx="22"
+                    cy="20"
+                    r="3.2"
+                    fill="#BAE6FD"
+                    stroke="#38BDF8"
+                    strokeWidth="1"
+                    className="bubble-float-1"
+                  />
+                  <circle
+                    cx="32"
+                    cy="14"
+                    r="2.2"
+                    fill="#E0F2FE"
+                    stroke="#38BDF8"
+                    strokeWidth="1"
+                    className="bubble-float-2"
+                  />
+                  <circle
+                    cx="15"
+                    cy="27"
+                    r="1.8"
+                    fill="#FEF3C7"
+                    stroke="#F59E0B"
+                    strokeWidth="0.8"
+                    className="bubble-float-2"
+                  />
+
+                  {/* Bucket Handle */}
+                  <path
+                    d="M12 37 C12 27, 36 27, 36 37"
+                    stroke="#57534E"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+
+                  {/* 3D Bucket Body */}
+                  <path
+                    d="M10 38 L38 38 L34.5 62 C34.2 64 32.8 65 31 65 L17 65 C15.2 65 13.8 64 13.5 62 L10 38 Z"
+                    fill="url(#bucketGrad)"
+                  />
+                  {/* Bucket Highlight */}
+                  <path
+                    d="M15 42 L17.5 60"
+                    stroke="#FED7AA"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    opacity="0.55"
+                  />
+                  {/* Bucket Rim */}
+                  <rect
+                    x="8.5"
+                    y="35"
+                    width="31"
+                    height="4.5"
+                    rx="2.25"
+                    fill="#7C2D12"
+                  />
+
+                  {/* Swishing Microfiber Mop */}
+                  <g className="animate-mop-swish">
+                    <line
+                      x1="54"
+                      y1="8"
+                      x2="54"
+                      y2="50"
+                      stroke="#27272A"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                    <rect
+                      x="51.2"
+                      y="16"
+                      width="5.6"
+                      height="10"
+                      rx="2.8"
+                      fill="#F59E0B"
+                    />
+                    {/* Mop Head Base */}
+                    <ellipse cx="54" cy="52" rx="11" ry="4" fill="#EA580C" />
+                    {/* Fluffy Microfiber Fringes */}
+                    <path
+                      d="M42 54 Q54 66 66 54 L68 61 Q54 68 40 61 Z"
                       fill="#FFFFFF"
-                      stroke="#D6D3D1"
+                      stroke="#E7E5E4"
                       strokeWidth="1.2"
                     />
                   </g>
 
+                  {/* Green Eco Sparkle */}
                   <path
                     className="sparkle-glint"
-                    d="M55 18 L56.5 22 L60.5 23.5 L56.5 25 L55 29 L53.5 25 L49.5 23.5 L53.5 22 Z"
-                    fill="#15803D"
+                    d="M65 20 L66.8 24.5 L71.2 26.2 L66.8 28 L65 32.5 L63.2 28 L58.8 26.2 L63.2 24.5 Z"
+                    fill="#16A34A"
                   />
                 </svg>
               </div>
@@ -563,34 +650,37 @@ const Transform = ({
                 {activeZone.checklist.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-700" />
-
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* ACTION BUTTONS */}
+            {/* COMMON CTA ACTION BUTTONS (Unified 14px Mona Sans, Pill Shape, Apple Light Theme) */}
             <div className="flex w-full flex-col justify-center gap-3 pt-1 sm:flex-row lg:justify-start">
-              <button
-                type="button"
-                onClick={handleGoToQuote}
-                className="group flex min-h-12 flex-1 items-center justify-center gap-3 rounded-xl bg-zinc-900 px-5 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-700 active:scale-[0.98]"
-              >
-                <span>Calculate Full Home Price</span>
+              <div className="flex-1">
+                <CtaButton
+                  variant="saffron"
+                  size="md"
+                  fullWidth
+                  onClick={handleGoToQuote}
+                  iconRight={<ArrowRight className="h-4 w-4 shrink-0" />}
+                >
+                  Calculate Full Home Price
+                </CtaButton>
+              </div>
 
-                <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openWhatsAppMessage()}
-                className="group flex min-h-12 flex-1 items-center justify-center gap-3 rounded-xl bg-[#F3EDE2] px-5 py-3.5 text-sm font-bold text-zinc-900 transition-all duration-300 hover:bg-orange-700 hover:text-white active:scale-[0.98]"
-              >
-                <span>Ask on WhatsApp</span>
-
-                <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
+              <div className="flex-1">
+                <CtaButton
+                  variant="outline"
+                  size="md"
+                  fullWidth
+                  onClick={() => openWhatsAppMessage()}
+                  iconRight={<ArrowRight className="h-4 w-4 shrink-0" />}
+                >
+                  Ask on WhatsApp
+                </CtaButton>
+              </div>
             </div>
           </div>
         </div>

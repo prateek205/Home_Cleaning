@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ArrowRight, Images, Menu } from "lucide-react";
+import { ArrowRight, Images, Menu, X } from "lucide-react";
 import CtaButton from "../Utils/CTAButtons";
 
 const Navbar = ({
@@ -10,25 +10,30 @@ const Navbar = ({
   onOpenPhotoModal = () => {},
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState(null);
-
-  // Locally manage active link
   const [selectedPage, setSelectedPage] = useState(activePage);
-
-  const [pillRect, setPillRect] = useState({
-    left: 0,
-    width: 0,
-    opacity: 0,
-  });
-
-  const navTrackRef = useRef(null);
-  const linkRefs = useRef({});
   const fileInputRef = useRef(null);
 
   // Sync with parent if activePage changes externally
   useEffect(() => {
     setSelectedPage(activePage);
   }, [activePage]);
+
+  // Lock background scroll & close on Escape key when mobile dropdown is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
 
   const navPages = [
     { id: "home", label: "Home" },
@@ -39,54 +44,23 @@ const Navbar = ({
   ];
 
   // ===============================
-  // Navigation Hover Animation
-  // ===============================
-
-  const handleLinkHover = (id) => {
-    setHoveredNav(id);
-
-    const el = linkRefs.current[id];
-    const track = navTrackRef.current;
-
-    if (el && track) {
-      const elBox = el.getBoundingClientRect();
-      const trackBox = track.getBoundingClientRect();
-
-      setPillRect({
-        left: elBox.left - trackBox.left,
-        width: elBox.width,
-        opacity: 1,
-      });
-    }
-  };
-
-  // ===============================
   // Logo Upload
   // ===============================
-
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
-
     if (file) {
       onLogoUpload(file);
     }
-
     e.target.value = "";
   };
 
   // ===============================
   // Smooth Section Navigation
   // ===============================
-
   const handlePageSelect = (pageId) => {
-    // Immediately update active link
     setSelectedPage(pageId);
-
-    // Update parent component
     onChangePage(pageId);
-
     setMobileOpen(false);
-    setHoveredNav(null);
 
     const sectionIds = {
       home: "home",
@@ -117,137 +91,61 @@ const Navbar = ({
   const logoSrc = customLogoUrl || "/homeCleaningImages/logo.jpeg";
 
   return (
-    <header
-      className="sticky top-0 left-0 w-full z-50"
-      style={{ fontFamily: "'Mona Sans', sans-serif" }}
-    >
-      <nav
-        style={{
-          fontFamily: "'Mona Sans', sans-serif",
-          background: "rgba(250, 247, 242, 0.72)",
-          backdropFilter: "saturate(190%) blur(22px)",
-          WebkitBackdropFilter: "saturate(190%) blur(22px)",
-          boxShadow: "0 8px 32px -12px rgba(24, 24, 27, 0.08)",
-        }}
-        className="w-full border-b border-stone-900/10 px-4 sm:px-8 lg:px-14 py-3"
+    <>
+      {/* CLEAN DIM OVERLAY (No heavy blur) */}
+      <div
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-0 z-40 bg-stone-950/35 transition-opacity duration-300 ease-out lg:hidden ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <header
+        className="sticky top-0 left-0 z-50 w-full"
+        style={{ fontFamily: "'Mona Sans', sans-serif" }}
       >
-        <div className="w-full grid grid-cols-2 lg:grid-cols-3 items-center gap-4">
-          {/* LEFT: LOGO */}
-
-          <div className="flex items-center justify-start">
-            <button
-              type="button"
-              onClick={() => handlePageSelect("home")}
-              onDoubleClick={() => fileInputRef.current?.click()}
-              title="Click for Home • Double-click to upload custom logo"
-              className="group relative flex-shrink-0 cursor-pointer rounded-full focus:outline-none"
-            >
-              <img
-                src={logoSrc}
-                alt="Shree Swami Samarth Home Cleaning"
-                className="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500 shadow-md transition-transform duration-300 group-hover:scale-105"
-              />
-            </button>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-          </div>
-
-          {/* CENTER: DESKTOP NAVIGATION */}
-
-          <div
-            ref={navTrackRef}
-            onMouseLeave={() => {
-              setHoveredNav(null);
-
-              setPillRect((prev) => ({
-                ...prev,
-                opacity: 0,
-              }));
-            }}
-            className="hidden lg:flex relative items-center justify-center gap-1 text-xs sm:text-[13px] font-semibold text-zinc-700 whitespace-nowrap"
-          >
-            {/* Hover Pill */}
-
-            <span
-              aria-hidden="true"
-              style={{
-                transform: `translateX(${pillRect.left}px)`,
-                width: `${pillRect.width}px`,
-                opacity: pillRect.opacity,
-                transition:
-                  "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease",
-              }}
-              className="pointer-events-none absolute left-0 top-0 bottom-0 rounded-full bg-stone-900/[0.06]"
-            />
-
-            {navPages.map((page) => {
-              const isActive = selectedPage === page.id;
-
-              return (
-                <button
-                  key={page.id}
-                  type="button"
-                  ref={(el) => {
-                    linkRefs.current[page.id] = el;
-                  }}
-                  onMouseEnter={() => handleLinkHover(page.id)}
-                  onClick={() => handlePageSelect(page.id)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative z-10 px-4 py-1.5 rounded-full font-semibold cursor-pointer transition-all duration-300 ${
-                    isActive
-                      ? "bg-zinc-900 text-white shadow-sm"
-                      : "bg-transparent text-zinc-700 hover:bg-zinc-900 hover:text-white"
-                  }`}
-                >
-                  {page.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* RIGHT: BOOK NOW + MOBILE MENU */}
-
-          <div className="flex items-center justify-end gap-2.5 sm:gap-3">
-            {/* Desktop Book Now */}
-
-            <div className="hidden lg:block">
-              <CtaButton
-                variant="dark"
-                size="sm"
-                onClick={() => handlePageSelect("enquiry")}
-                iconRight={<ArrowRight className="cta-arrow w-3.5 h-3.5" />}
+        <nav
+          style={{
+            fontFamily: "'Mona Sans', sans-serif",
+            background: mobileOpen ? "#FAF7F2" : "rgba(250, 247, 242, 0.85)",
+            backdropFilter: "saturate(180%) blur(16px)",
+            WebkitBackdropFilter: "saturate(180%) blur(16px)",
+            boxShadow: "0 8px 32px -12px rgba(24, 24, 27, 0.08)",
+          }}
+          className="relative w-full border-b border-stone-900/10 px-4 py-3 transition-colors duration-300 sm:px-8 lg:px-14"
+        >
+          {/* FIXED TOP BAR ROW */}
+          <div className="grid w-full grid-cols-2 items-center gap-4 lg:grid-cols-3">
+            {/* LEFT: LOGO */}
+            <div className="flex items-center justify-start">
+              <button
+                type="button"
+                onClick={() => handlePageSelect("home")}
+                onDoubleClick={() => fileInputRef.current?.click()}
+                title="Click for Home • Double-click to upload custom logo"
+                className="group relative flex-shrink-0 cursor-pointer rounded-full focus:outline-none"
               >
-                Book Now
-              </CtaButton>
+                <img
+                  src={logoSrc}
+                  alt="Shree Swami Samarth Home Cleaning"
+                  className="h-12 w-12 rounded-full object-cover shadow-sm ring-2 ring-amber-500 transition-transform duration-300 group-hover:scale-105"
+                />
+              </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="hidden"
+              />
             </div>
 
-            {/* Mobile Menu Toggle */}
-
-            <button
-              type="button"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden w-10 h-10 rounded-full bg-[#F3EDE2] hover:bg-stone-900/10 text-zinc-900 flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* MOBILE / TABLET NAVIGATION */}
-
-        {mobileOpen && (
-          <div className="lg:hidden mt-4 pt-4 border-t border-stone-900/10 pb-3">
-            {/* Navigation Links */}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {/* CENTER: DESKTOP NAVIGATION */}
+            <div className="hidden items-center justify-center gap-7 whitespace-nowrap text-[14px] lg:flex">
               {navPages.map((page) => {
                 const isActive = selectedPage === page.id;
 
@@ -257,49 +155,135 @@ const Navbar = ({
                     type="button"
                     onClick={() => handlePageSelect(page.id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`w-full px-4 py-3 rounded-xl text-sm font-semibold text-left cursor-pointer transition-all duration-300 ${
-                      isActive
-                        ? "bg-zinc-900 text-white shadow-sm"
-                        : "bg-white/70 text-zinc-900 hover:bg-zinc-900 hover:text-white"
-                    }`}
+                    style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                    className="group relative flex cursor-pointer flex-col items-center justify-center pt-1.5 pb-0.5 text-[14px] focus:outline-none"
                   >
-                    {page.label}
+                    <span
+                      className={`transition-colors duration-200 ${
+                        isActive
+                          ? "font-semibold text-zinc-950"
+                          : "font-medium text-zinc-600 group-hover:text-zinc-950"
+                      }`}
+                    >
+                      {page.label}
+                    </span>
+
+                    {/* Apple-style Micro Indicator Dot */}
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1 h-1.5 w-1.5 rounded-full bg-[#EA580C] transition-all duration-300 ease-out ${
+                        isActive
+                          ? "scale-100 opacity-100"
+                          : "scale-50 opacity-0 group-hover:scale-90 group-hover:opacity-45"
+                      }`}
+                    />
                   </button>
                 );
               })}
             </div>
 
-            {/* Mobile Book Now Button */}
+            {/* RIGHT: COMMON CTA BUTTON + MOBILE MENU */}
+            <div className="flex items-center justify-end gap-2.5 sm:gap-3">
+              {/* Desktop Book Now */}
+              <div className="hidden lg:block">
+                <CtaButton
+                  variant="saffron"
+                  size="md"
+                  onClick={() => handlePageSelect("enquiry")}
+                  iconRight={<ArrowRight className="h-4 w-4" />}
+                >
+                  Book Now
+                </CtaButton>
+              </div>
 
-            <div className="mt-3 w-full">
-              <CtaButton
-                variant="dark"
-                size="md"
-                fullWidth
-                onClick={() => handlePageSelect("enquiry")}
-                iconRight={<ArrowRight className="cta-arrow w-4 h-4" />}
+              {/* Mobile Menu Toggle */}
+              <button
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((prev) => !prev)}
+                className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-stone-900/12 bg-white text-zinc-900 transition-all duration-200 hover:bg-[#F5EFE6] active:scale-[0.94] lg:hidden"
               >
-                Book Now
-              </CtaButton>
+                <Menu
+                  className={`h-5 w-5 transition-all duration-300 ${
+                    mobileOpen
+                      ? "rotate-90 scale-0 opacity-0"
+                      : "rotate-0 scale-100 opacity-100"
+                  }`}
+                />
+                <X
+                  className={`absolute h-5 w-5 transition-all duration-300 ${
+                    mobileOpen
+                      ? "rotate-0 scale-100 opacity-100"
+                      : "-rotate-90 scale-0 opacity-0"
+                  }`}
+                />
+              </button>
             </div>
-
-            {/* Mobile Load Photos */}
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenPhotoModal();
-              }}
-              className="mt-3 w-full px-4 py-3 rounded-xl bg-orange-50 border border-orange-700/20 text-sm font-semibold text-orange-800 text-left flex items-center gap-2 cursor-pointer transition-colors hover:bg-orange-100"
-            >
-              <Images className="w-4 h-4 flex-shrink-0" />
-              <span>Load Your Real Photos &amp; Logo</span>
-            </button>
           </div>
-        )}
-      </nav>
-    </header>
+
+          {/* ==========================================================
+              CLEAN SOLID DROPDOWN OVERLAY (No heavy blur, no layout shift)
+          ========================================================== */}
+          <div
+            className={`absolute left-0 right-0 top-full z-50 border-b border-stone-900/10 bg-[#FAF7F2] px-4 shadow-[0_24px_48px_-12px_rgba(24,24,27,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 lg:hidden ${
+              mobileOpen
+                ? "pointer-events-auto translate-y-0 opacity-100"
+                : "pointer-events-none -translate-y-3 opacity-0"
+            }`}
+          >
+            <div className="pt-4 pb-5">
+              {/* Navigation Links */}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {navPages.map((page) => {
+                  const isActive = selectedPage === page.id;
+
+                  return (
+                    <button
+                      key={page.id}
+                      type="button"
+                      onClick={() => handlePageSelect(page.id)}
+                      aria-current={isActive ? "page" : undefined}
+                      style={{ fontFamily: "'Mona Sans', sans-serif" }}
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-left text-[14px] transition-all duration-200 active:scale-[0.99] ${
+                        isActive
+                          ? "border border-[#EA580C]/20 bg-orange-500/12 font-semibold text-zinc-950"
+                          : "border border-stone-900/8 bg-white font-medium text-zinc-700 hover:bg-[#F3EDE2] hover:text-zinc-950"
+                      }`}
+                    >
+                      <span>{page.label}</span>
+
+                      {/* Mobile Active Dot */}
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full bg-[#EA580C] transition-all duration-300 ${
+                          isActive
+                            ? "scale-100 opacity-100"
+                            : "scale-0 opacity-0"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Mobile Common CTA Buttons */}
+              <div className="mt-3.5 flex w-full flex-col gap-2.5">
+                <CtaButton
+                  variant="saffron"
+                  size="md"
+                  fullWidth
+                  onClick={() => handlePageSelect("enquiry")}
+                  iconRight={<ArrowRight className="h-4 w-4" />}
+                >
+                  Book Now
+                </CtaButton>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 };
 
