@@ -7,6 +7,7 @@ import Footer from "./Components/Footer";
 import Package from "./Pages/Package";
 import Services from "./Components/Services";
 import Testimonial from "./Pages/Testimonial";
+import FloatingWhatsApp from "./Utils/FloatingWhatsApp";
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
       <Testimonial/>
       <InstantQuotes />
       <Footer />
+      <FloatingWhatsApp />
     </section>
   );
 };

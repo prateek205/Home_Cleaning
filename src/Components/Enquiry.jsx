@@ -1,10 +1,20 @@
 import React, { useState, useEffect } from "react";
-import { Users, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  Users,
+  Clock,
+  ArrowRight,
+  CheckCircle2,
+  Phone,
+  ChevronRight,
+} from "lucide-react";
 
 import CTAButtons, {
   formatINR,
   openWhatsAppMessage,
 } from "../Utils/CTAButtons";
+import "../index.css";
+
+const BRAND_PHONE = "+919876543210";
 
 // ===============================
 // HOME SIZE CONFIGURATION
@@ -77,7 +87,7 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
     return acc + (found ? found.price : 0);
   }, 0);
 
-  const totalAmount = activeSizeObj.price + addonSum;
+  const totalAmount = (activeSizeObj.price || 0) + addonSum;
 
   // ===============================
   // ANIMATED PRICE COUNTER
@@ -147,6 +157,17 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
       : "None";
 
   // ===============================
+  // SCROLL TO ENQUIRY FORM
+  // ===============================
+
+  const scrollToEnquiryForm = () => {
+    document.getElementById("enquiry-form")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  };
+
+  // ===============================
   // WHATSAPP BOOKING
   // ===============================
 
@@ -183,39 +204,6 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
   return (
     <div className="overflow-hidden bg-[#FAF7F2] font-mona text-zinc-900 [&_*]:font-mona">
       {/* =========================================================
-          SCOPED ANIMATIONS
-      ========================================================== */}
-
-      <style>{`
-        @keyframes marqueeScroll {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-
-        .animate-marquee-slow {
-          animation: marqueeScroll 40s linear infinite;
-        }
-
-        .animate-marquee-slow:hover {
-          animation-play-state: paused;
-        }
-
-        .accordion-content {
-          display: grid;
-          grid-template-rows: 0fr;
-          transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .accordion-content[data-open="true"] {
-          grid-template-rows: 1fr;
-        }
-
-        .accordion-inner {
-          overflow: hidden;
-        }
-      `}</style>
-
-      {/* =========================================================
           SECTION: INTERACTIVE INSTANT QUOTE & BOOKING CALCULATOR
       ========================================================== */}
 
@@ -223,9 +211,9 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
         id="enquiry"
         className="border-t border-stone-900/10 py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 2xl:py-28"
       >
-        {/* MAIN CONTAINER */}
+        {/* MAIN CONTAINER - NAVBAR ALIGNMENT */}
 
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
+        <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
           {/* ================= HEADER ================= */}
 
           <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 md:mb-12">
@@ -244,9 +232,57 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
             </p>
           </div>
 
+          {/* =====================================================
+              TOP CONVERSION CTA BANNER
+          ====================================================== */}
+
+          <div className="mb-8 w-full overflow-hidden border-y border-stone-900/10 bg-[#F3EDE2] sm:mb-10 sm:rounded-2xl sm:border lg:mb-12 lg:rounded-3xl">
+            <div className="flex w-full flex-col items-center justify-between gap-6 px-4 py-8 text-center sm:px-6 sm:py-10 lg:flex-row lg:px-10 lg:py-10 lg:text-left xl:px-12">
+              {/* CTA CONTENT */}
+
+              <div className="min-w-0 flex-1">
+                <span className="mb-3 inline-block rounded-full bg-orange-700/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-800 sm:text-xs">
+                  ॥ श्री स्वामी समर्थ ॥ • Same-Day &amp; Weekend Slots Available
+                </span>
+
+                <h2 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl md:text-3xl">
+                  Ready for a spotless home today?
+                </h2>
+
+                <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-600 sm:text-sm lg:mx-0">
+                  Get an instant itemized estimate in seconds or call our
+                  booking desk directly.
+                </p>
+              </div>
+
+              {/* CTA BUTTONS */}
+
+              <div className="home-cta-buttons w-full shrink-0 lg:w-auto">
+                <CTAButtons
+                  variant="outline"
+                  size="md"
+                  href={`tel:${BRAND_PHONE}`}
+                  iconLeft={<Phone className="h-4 w-4" />}
+                >
+                  Call +91 98765 43210
+                </CTAButtons>
+
+                <CTAButtons
+                  variant="saffron"
+                  size="md"
+                  onClick={scrollToEnquiryForm}
+                  iconRight={<ChevronRight className="h-4 w-4" />}
+                >
+                  Get Instant Enquiry
+                </CTAButtons>
+              </div>
+            </div>
+          </div>
+
           {/* ================= BOOKING FORM ================= */}
 
           <form
+            id="enquiry-form"
             onSubmit={handleWhatsAppBooking}
             className="grid grid-cols-1 overflow-hidden rounded-2xl border border-stone-900/10 bg-white shadow-[0_24px_60px_-15px_rgba(24,24,27,0.08)] sm:rounded-3xl lg:grid-cols-12 lg:rounded-[2rem]"
           >
@@ -411,23 +447,6 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
                   </span>
                 </div>
 
-                {/* ================= PRICE =================
-
-                <div className="mb-6">
-                  <span className="text-xs font-semibold text-stone-600 sm:text-sm">
-                    Estimated Total
-                  </span>
-
-                  <div className="mt-1 break-words text-4xl font-bold tracking-[-0.035em] text-zinc-900 tabular-nums sm:text-5xl xl:text-6xl">
-                    ₹{formatINR(animatedTotal)}
-                  </div>
-
-                  <p className="mt-2 text-[11px] leading-relaxed text-stone-600 sm:text-xs">
-                    Includes machinery, eco-safe solutions &amp; verified
-                    specialists
-                  </p>
-                </div> */}
-
                 {/* ================= TEAM & DURATION ================= */}
 
                 <div className="mb-5 grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -505,7 +524,7 @@ const Enquiry = ({ initialSize = "1 BHK", onSelectSize = () => {} }) => {
 
               {/* ================= SUBMIT CTA ================= */}
 
-              <div className="space-y-2.5">
+              <div className="enquiry-cta space-y-2.5">
                 <CTAButtons
                   type="submit"
                   variant="saffron"

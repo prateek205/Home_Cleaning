@@ -112,54 +112,59 @@ const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
         className="w-full py-10 sm:py-14 lg:py-20 xl:py-24 border-t border-stone-900/10"
       >
         {/* Main Container - Equal Section Padding */}
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
-          {/* Header */}
-          <div className="w-full max-w-3xl mx-auto text-center mb-9 sm:mb-11 lg:mb-14">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-orange-700/10 text-orange-800 font-semibold text-xs mb-3">
+
+        <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
+          {/* ================= HEADER ================= */}
+
+          <div className="mx-auto mb-9 w-full max-w-3xl text-center sm:mb-11 lg:mb-14">
+            <span className="mb-3 inline-block rounded-full bg-orange-700/10 px-3.5 py-1 text-xs font-semibold text-orange-800">
               Crafted Standards
             </span>
 
-            <h2 className="font-bold text-[1.8rem] leading-tight sm:text-4xl lg:text-5xl tracking-[-0.03em] text-zinc-900">
+            <h2 className="text-[1.8rem] font-bold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-5xl">
               Why families trust{" "}
               <span className="text-orange-700">
                 Shri Swami Samarth Services
               </span>
             </h2>
 
-            <p className="max-w-2xl mx-auto text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
               Hospital-grade hygiene combined with gentle, surface-safe
               machinery for every room in your home.
             </p>
           </div>
 
-          {/* 12 Column Asymmetric Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+          {/* ================= 12 COLUMN ASYMMETRIC BENTO GRID ================= */}
+
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:gap-5 md:grid-cols-12 lg:gap-6">
             {/* CARD 1 - 7 Columns */}
+
             <SpotlightTiltCard
               className="
-                md:col-span-7
-                bg-[#F3EDE2]
-                rounded-2xl sm:rounded-[2rem]
-                p-5 sm:p-7 lg:p-8 xl:p-10
-                border border-stone-900/10
-                shadow-sm hover:shadow-xl
-              "
+        md:col-span-7
+        rounded-2xl sm:rounded-[2rem]
+        border border-stone-900/10
+        bg-[#F3EDE2]
+        p-5 sm:p-7 lg:p-8 xl:p-10
+        shadow-sm transition-shadow duration-300
+        hover:shadow-xl
+      "
             >
-              <div className="flex flex-col h-full justify-between">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-stone-900/10 text-emerald-700 flex items-center justify-center mb-6 sm:mb-8 shadow-sm">
-                  <Leaf className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="flex h-full flex-col justify-between">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-emerald-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <Leaf className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
 
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 sm:text-xs">
                     100% Child &amp; Pet Safe
                   </span>
 
-                  <h3 className="font-bold text-xl sm:text-2xl lg:text-3xl tracking-[-0.02em] text-zinc-900 mt-1 mb-2.5">
+                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl lg:text-3xl">
                     Eco-Safe Hospital-Grade Solutions
                   </h3>
 
-                  <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
                     Zero harsh hydrochloric acid fumes. Our pH-balanced,
                     biodegradable solutions eliminate 99.9% germs while
                     protecting Italian marble, granite, and chrome finishes.
@@ -169,31 +174,33 @@ const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </SpotlightTiltCard>
 
             {/* CARD 2 - 5 Columns */}
+
             <SpotlightTiltCard
               className="
-                md:col-span-5
-                bg-[#F3EDE2]
-                rounded-2xl sm:rounded-[2rem]
-                p-5 sm:p-7 lg:p-8 xl:p-10
-                border border-stone-900/10
-                shadow-sm hover:shadow-xl
-              "
+        md:col-span-5
+        rounded-2xl sm:rounded-[2rem]
+        border border-stone-900/10
+        bg-[#F3EDE2]
+        p-5 sm:p-7 lg:p-8 xl:p-10
+        shadow-sm transition-shadow duration-300
+        hover:shadow-xl
+      "
             >
-              <div className="flex flex-col h-full justify-between">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-stone-900/10 text-orange-700 flex items-center justify-center mb-6 sm:mb-8 shadow-sm">
-                  <Cog className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="flex h-full flex-col justify-between">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-orange-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <Cog className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
 
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-700">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 sm:text-xs">
                     Industrial Precision
                   </span>
 
-                  <h3 className="font-bold text-xl sm:text-2xl tracking-[-0.02em] text-zinc-900 mt-1 mb-2.5">
+                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
                     Rotary &amp; Steam Systems
                   </h3>
 
-                  <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
                     Single-disc floor scrubbers, high-pressure jets, and dry
                     steam sanitizers restore mirror-like clarity to tiles and
                     upholstery.
@@ -203,31 +210,33 @@ const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </SpotlightTiltCard>
 
             {/* CARD 3 - 5 Columns */}
+
             <SpotlightTiltCard
               className="
-                md:col-span-5
-                bg-[#F3EDE2]
-                rounded-2xl sm:rounded-[2rem]
-                p-5 sm:p-7 lg:p-8 xl:p-10
-                border border-stone-900/10
-                shadow-sm hover:shadow-xl
-              "
+        md:col-span-5
+        rounded-2xl sm:rounded-[2rem]
+        border border-stone-900/10
+        bg-[#F3EDE2]
+        p-5 sm:p-7 lg:p-8 xl:p-10
+        shadow-sm transition-shadow duration-300
+        hover:shadow-xl
+      "
             >
-              <div className="flex flex-col h-full justify-between">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-stone-900/10 text-zinc-900 flex items-center justify-center mb-6 sm:mb-8 shadow-sm">
-                  <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="flex h-full flex-col justify-between">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-zinc-900 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
 
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-stone-600">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-600 sm:text-xs">
                     Verified Specialists
                   </span>
 
-                  <h3 className="font-bold text-xl sm:text-2xl tracking-[-0.02em] text-zinc-900 mt-1 mb-2.5">
+                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl">
                     Uniformed &amp; Background-Checked
                   </h3>
 
-                  <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
                     Punctual, verified professionals guided by a dedicated
                     on-site supervisor with a complete room-by-room quality
                     checklist.
@@ -237,31 +246,33 @@ const Services = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </SpotlightTiltCard>
 
             {/* CARD 4 - 7 Columns */}
+
             <SpotlightTiltCard
               className="
-                md:col-span-7
-                bg-[#F3EDE2]
-                rounded-2xl sm:rounded-[2rem]
-                p-5 sm:p-7 lg:p-8 xl:p-10
-                border border-stone-900/10
-                shadow-sm hover:shadow-xl
-              "
+        md:col-span-7
+        rounded-2xl sm:rounded-[2rem]
+        border border-stone-900/10
+        bg-[#F3EDE2]
+        p-5 sm:p-7 lg:p-8 xl:p-10
+        shadow-sm transition-shadow duration-300
+        hover:shadow-xl
+      "
             >
-              <div className="flex flex-col h-full justify-between">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-stone-900/10 text-orange-700 flex items-center justify-center mb-6 sm:mb-8 shadow-sm">
-                  <Zap className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="flex h-full flex-col justify-between">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-white text-orange-700 shadow-sm sm:mb-8 sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <Zap className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
 
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-700">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 sm:text-xs">
                     Festive &amp; Griha Pravesh Ready
                   </span>
 
-                  <h3 className="font-bold text-xl sm:text-2xl lg:text-3xl tracking-[-0.02em] text-zinc-900 mt-1 mb-2.5">
+                  <h3 className="mb-2.5 mt-1 text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl lg:text-3xl">
                     Same-Day Express Slots &amp; Clear Pricing
                   </h3>
 
-                  <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                  <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
                     Preparing for guests, festivals, or a new home move-in?
                     Reserve morning or afternoon slots with upfront,
                     zero-surprise pricing.

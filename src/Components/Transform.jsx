@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, CheckCircle2, Wand2, MoveHorizontal } from "lucide-react";
 import { openWhatsAppMessage } from "../Utils/CTAButtons";
+import "../index.css";
 
 const DEFAULT_TRANSFORM_ZONES = {
   balcony: {
@@ -226,92 +227,11 @@ const Transform = ({
       className="w-full overflow-hidden border-t border-stone-900/10 bg-[#F3EDE2] py-10 font-mona text-zinc-900 sm:py-14 lg:py-20 xl:py-28 [&_*]:font-mona"
     >
       {/* ==========================================
-          SCOPED KEYFRAMES
-      ========================================== */}
-
-      <style>{`
-        @keyframes kenBurnsSlow {
-          0% { transform: scale(1); }
-          100% { transform: scale(1.045); }
-        }
-
-        .animate-ken-burns {
-          animation: kenBurnsSlow 14s ease-in-out infinite alternate;
-        }
-
-        @keyframes machineSweepGlide {
-          0%, 100% {
-            transform: translateX(0px) rotate(0deg);
-          }
-
-          48% {
-            transform: translateX(132px) rotate(1deg);
-          }
-
-          50% {
-            transform: translateX(132px) scaleX(-1);
-          }
-
-          98% {
-            transform: translateX(0px) scaleX(-1);
-          }
-        }
-
-        @keyframes mopSwish {
-          0%, 100% {
-            transform: rotate(-14deg) translateY(0px);
-          }
-
-          50% {
-            transform: rotate(14deg) translateY(-3px);
-          }
-        }
-
-        @keyframes padSpin {
-          0% { transform: scaleX(1); }
-          50% { transform: scaleX(0.78); }
-          100% { transform: scaleX(1); }
-        }
-
-        @keyframes trailShine {
-          0%, 100% {
-            width: 18px;
-            opacity: 0.35;
-          }
-
-          50% {
-            width: 152px;
-            opacity: 0.9;
-          }
-        }
-
-        .animate-machine-glide {
-          animation: machineSweepGlide 7.5s ease-in-out infinite;
-        }
-
-        .animate-mop-swish {
-          transform-origin: 50% 10%;
-          animation: mopSwish 2.8s ease-in-out infinite;
-        }
-
-        .animate-pad-spin {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: padSpin 0.45s linear infinite;
-        }
-
-        .animate-trail-shine {
-          animation: trailShine 7.5s ease-in-out infinite;
-        }
-      `}</style>
-
-      {/* ==========================================
           MAIN CONTAINER
       ========================================== */}
 
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
+      <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
         {/* SECTION HEADER */}
-
         <div className="mx-auto mb-8 w-full max-w-3xl text-center sm:mb-10 lg:mb-12">
           <span className="mb-3 inline-block rounded-full bg-orange-700/10 px-3.5 py-1 text-xs font-semibold text-orange-800">
             5-Zone Transformation Studio
@@ -328,10 +248,7 @@ const Transform = ({
           </p>
         </div>
 
-        {/* ==========================================
-            ZONE SELECTOR
-        ========================================== */}
-
+        {/* ZONE SELECTOR */}
         <div className="mb-7 flex w-full justify-center sm:mb-9 lg:mb-10">
           <div className="inline-flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-stone-900/10 bg-white/90 p-1.5 shadow-sm backdrop-blur-md sm:w-auto sm:rounded-full">
             {Object.values(zones).map((z) => {
@@ -366,13 +283,9 @@ const Transform = ({
           </div>
         </div>
 
-        {/* ==========================================
-            MAIN BEFORE / AFTER COMPARISON CARD
-        ========================================== */}
-
+        {/* MAIN BEFORE / AFTER COMPARISON CARD */}
         <div className="grid w-full min-w-0 grid-cols-1 items-center gap-5 rounded-2xl border border-stone-900/10 bg-white p-3 shadow-[0_24px_60px_-18px_rgba(24,24,27,0.08)] sm:gap-7 sm:rounded-[2rem] sm:p-5 lg:grid-cols-12 lg:gap-8 lg:p-8 xl:p-10">
           {/* LEFT COLUMN - BEFORE / AFTER SLIDER */}
-
           <div className="w-full min-w-0 lg:col-span-7">
             <div
               ref={stageRef}
@@ -383,7 +296,6 @@ const Transform = ({
               className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-stone-900/10 bg-[#F3EDE2] touch-pan-y sm:aspect-[16/10] sm:rounded-2xl"
             >
               {/* BEFORE LAYER */}
-
               <div className="relative h-full w-full overflow-hidden">
                 <img
                   src={activeZone.beforeImg}
@@ -396,7 +308,6 @@ const Transform = ({
               </div>
 
               {/* AFTER LAYER */}
-
               <div
                 className="absolute inset-0"
                 style={{
@@ -416,7 +327,6 @@ const Transform = ({
               </div>
 
               {/* VERTICAL DIVIDER HANDLE */}
-
               <div
                 className="absolute bottom-0 top-0 z-30 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_16px_rgba(0,0,0,0.4)]"
                 style={{ left: `${sliderPct}%` }}
@@ -434,7 +344,6 @@ const Transform = ({
             </div>
 
             {/* AUTO-SWEEP CONTROL BAR */}
-
             <div className="mt-3 flex flex-col flex-wrap items-center justify-between gap-3 px-1 text-center sm:mt-4 sm:flex-row sm:text-left">
               <button
                 type="button"
@@ -458,7 +367,6 @@ const Transform = ({
             </div>
 
             {/* CLEANING EQUIPMENT STRIP */}
-
             <div className="relative mt-3 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-stone-900/10 bg-gradient-to-r from-[#FAF7F2] via-white to-[#F3EDE2] px-2.5 py-2.5 shadow-sm sm:mt-4 sm:gap-4 sm:rounded-2xl sm:px-3.5">
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 <div className="relative flex h-12 w-48 flex-shrink-0 items-end overflow-hidden sm:w-56">
@@ -622,13 +530,9 @@ const Transform = ({
             </div>
           </div>
 
-          {/* ==========================================
-              RIGHT COLUMN - ZONE DETAILS
-          ========================================== */}
-
+          {/* RIGHT COLUMN - ZONE DETAILS */}
           <div className="flex min-w-0 w-full flex-col items-center space-y-4 text-center sm:space-y-5 lg:col-span-5 lg:items-stretch lg:text-left">
             {/* ZONE & PRICE */}
-
             <div className="flex w-full flex-wrap items-center justify-center gap-2 lg:justify-between">
               <span className="rounded-full bg-orange-700/10 px-3 py-1 text-xs font-bold text-orange-800">
                 Zone {activeZone.num}
@@ -640,19 +544,16 @@ const Transform = ({
             </div>
 
             {/* ZONE HEADING */}
-
             <h3 className="w-full text-center text-xl font-bold tracking-[-0.02em] text-zinc-900 sm:text-2xl lg:text-left lg:text-3xl">
               {activeZone.label}
             </h3>
 
             {/* ZONE DESCRIPTION */}
-
             <p className="w-full max-w-2xl text-center text-sm leading-relaxed text-stone-600 sm:text-base lg:text-left">
               {activeZone.desc}
             </p>
 
             {/* CHECKLIST */}
-
             <div className="w-full space-y-3 rounded-xl border border-stone-900/10 bg-[#FAF7F2] p-3.5 text-left sm:rounded-2xl sm:p-5">
               <div className="text-xs font-bold uppercase tracking-wider text-zinc-900">
                 What’s Included in Deep Clean:
@@ -669,13 +570,8 @@ const Transform = ({
               </ul>
             </div>
 
-            {/* ==========================================
-                ACTION BUTTONS
-            ========================================== */}
-
+            {/* ACTION BUTTONS */}
             <div className="flex w-full flex-col justify-center gap-3 pt-1 sm:flex-row lg:justify-start">
-              {/* CALCULATE FULL HOME PRICE */}
-
               <button
                 type="button"
                 onClick={handleGoToQuote}
@@ -685,8 +581,6 @@ const Transform = ({
 
                 <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
-
-              {/* ASK ON WHATSAPP */}
 
               <button
                 type="button"

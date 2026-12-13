@@ -172,7 +172,8 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
         className="scroll-mt-24 border-t border-stone-900/10 bg-[#F3EDE2] py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 2xl:py-28"
       >
         {/* Main Container */}
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
+
+        <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
           {/* ================= HEADER ================= */}
 
           <div className="mx-auto mb-9 max-w-3xl text-center sm:mb-11 md:mb-12 lg:mb-14">
@@ -194,10 +195,10 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
 
           <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:gap-7">
             {/* =====================================
-                TIER 1: 1 BHK DEEP CLEAN
-            ===================================== */}
+        TIER 1: 1 BHK DEEP CLEAN
+    ===================================== */}
 
-            <SpotlightTiltCard className="rounded-2xl border border-stone-900/10 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
+            <SpotlightTiltCard className="flex h-full flex-col justify-between rounded-2xl border border-stone-900/10 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-stone-600 sm:text-sm">
@@ -213,7 +214,7 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
                   1 BHK Deep Clean
                 </h3>
 
-                <ul className="mb-7 space-y-3 text-xs leading-relaxed text-zinc-800 sm:mb-8 sm:text-sm">
+                <ul className="mb-7 mt-4 space-y-3 text-xs leading-relaxed text-zinc-800 sm:mb-8 sm:text-sm">
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <span>1 Bedroom, Hall, Kitchen &amp; 1 Washroom</span>
@@ -245,10 +246,10 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </SpotlightTiltCard>
 
             {/* =====================================
-                TIER 2: 2 BHK ROYAL CLEAN
-            ===================================== */}
+        TIER 2: 2 BHK ROYAL CLEAN
+    ===================================== */}
 
-            <SpotlightTiltCard className="rounded-2xl border-2 border-orange-700 bg-white p-5 shadow-[0_16px_40px_-15px_rgba(194,65,12,0.2)] transition-shadow duration-300 sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
+            <SpotlightTiltCard className="relative flex h-full flex-col justify-between rounded-2xl border-2 border-orange-700 bg-white p-5 shadow-[0_16px_40px_-15px_rgba(194,65,12,0.2)] transition-shadow duration-300 sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full bg-orange-700 px-3 py-1 text-[10px] font-bold text-white sm:text-[11px]">
@@ -265,7 +266,7 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
                   2 BHK Royal Clean
                 </h3>
 
-                <ul className="mb-7 space-y-3 text-xs leading-relaxed text-zinc-900 sm:mb-8 sm:text-sm">
+                <ul className="mb-7 mt-4 space-y-3 text-xs leading-relaxed text-zinc-900 sm:mb-8 sm:text-sm">
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <span>2 Bedrooms, Hall, Kitchen &amp; 2 Washrooms</span>
@@ -297,10 +298,10 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
             </SpotlightTiltCard>
 
             {/* =====================================
-                TIER 3: 3 BHK / VILLA LUXURY
-            ===================================== */}
+        TIER 3: 3 BHK / VILLA LUXURY
+    ===================================== */}
 
-            <SpotlightTiltCard className="rounded-2xl border border-stone-900/10 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
+            <SpotlightTiltCard className="flex h-full flex-col justify-between rounded-2xl border border-stone-900/10 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:rounded-3xl sm:p-6 lg:rounded-[2rem] lg:p-7 xl:p-8">
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-stone-600 sm:text-sm">
@@ -316,7 +317,7 @@ const Packages = ({ onSelectPackage = () => {}, onNavigate = () => {} }) => {
                   3 BHK / Villa Luxury
                 </h3>
 
-                <ul className="mb-7 space-y-3 text-xs leading-relaxed text-zinc-800 sm:mb-8 sm:text-sm">
+                <ul className="mb-7 mt-4 space-y-3 text-xs leading-relaxed text-zinc-800 sm:mb-8 sm:text-sm">
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <span>3+ Bedrooms, Dining, Kitchen &amp; 3 Washrooms</span>

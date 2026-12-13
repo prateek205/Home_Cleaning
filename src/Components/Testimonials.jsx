@@ -115,12 +115,13 @@ const Testimonials = () => {
         className="relative border-t border-stone-900/10 bg-[#FAF7F2] py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 2xl:py-28"
       >
         {/* Main Container */}
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
+
+        <div className="mx-auto w-full max-w-[1656px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14">
           <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* ================= LEFT CONTENT ================= */}
 
             <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-center text-center min-[1025px]:items-start min-[1025px]:text-left">
                 <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-700/10 px-3 py-1.5 text-[11px] font-semibold text-orange-800 sm:mb-5 sm:px-3.5 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-orange-700" />
                   Common Questions
@@ -131,7 +132,7 @@ const Testimonials = () => {
                   <span className="text-orange-700">before booking.</span>
                 </h2>
 
-                <p className="mt-4 mx-auto max-w-md text-xs leading-6 text-stone-600 sm:mt-5 sm:text-sm sm:leading-7 md:text-base">
+                <p className="mx-auto mt-4 max-w-md text-xs leading-6 text-stone-600 sm:mt-5 sm:text-sm sm:leading-7 md:text-base min-[1025px]:mx-0">
                   Have questions before booking your cleaning service? Find
                   everything you need to know about our cleaning process,
                   equipment, safety standards and service quality.
@@ -139,6 +140,7 @@ const Testimonials = () => {
               </div>
 
               {/* Bottom Info Card */}
+
               <div className="mt-6 rounded-2xl border border-stone-900/10 bg-[#F3EDE2] p-4 sm:mt-8 sm:rounded-3xl sm:p-5 md:p-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-700 sm:h-11 sm:w-11">
@@ -194,6 +196,7 @@ const Testimonials = () => {
                       >
                         <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                           {/* Question Number */}
+
                           <span
                             className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors duration-300 sm:flex ${
                               isOpen
@@ -205,6 +208,7 @@ const Testimonials = () => {
                           </span>
 
                           {/* Question Text */}
+
                           <span
                             className={`text-xs font-bold leading-relaxed transition-colors duration-300 sm:text-sm md:text-base ${
                               isOpen ? "text-orange-800" : "text-zinc-900"
@@ -215,6 +219,7 @@ const Testimonials = () => {
                         </div>
 
                         {/* Toggle Icon */}
+
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 sm:h-9 sm:w-9 ${
                             isOpen
