@@ -185,7 +185,7 @@ const Footer = ({
                 <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-orange-700" />
 
                 <div>
-                  <div className="font-bold text-zinc-900">+91 98765 43210</div>
+                  <div className="font-bold text-zinc-900">+91 9404557931</div>
 
                   <div className="text-[12px] font-bold">
                     Booking &amp; Support Desk

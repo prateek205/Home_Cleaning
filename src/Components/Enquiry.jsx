@@ -14,7 +14,7 @@ import CTAButtons, {
 } from "../Utils/CTAButtons";
 import "../index.css";
 
-const BRAND_PHONE = "+919876543210";
+const BRAND_PHONE = "+919404557931";
 
 // ===============================
 // HOME SIZE CONFIGURATION
